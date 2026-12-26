@@ -115,7 +115,7 @@ def _git(cwd: Path, *args: str) -> str:
 
 
 def _lenient(text: str) -> dict:
-    """Some TRAIL annotation files have trailing commas."""
+    """One TRAIL annotation file has a trailing comma, see docs/upstream.md."""
     try:
         return json.loads(text)
     except json.JSONDecodeError:

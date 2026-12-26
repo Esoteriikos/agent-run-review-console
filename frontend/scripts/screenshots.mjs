@@ -13,7 +13,7 @@ await page.goto(base);
 await page.getByTestId("run-table").waitFor();
 await page.screenshot({ path: out("runs") });
 
-await page.getByRole("link", { name: "07-ignored-result-jsonl", exact: true }).click();
+await page.getByRole("link", { name: "03-first-error-jsonl", exact: true }).click();
 await page.getByTestId("jump-button").click();
 await page.getByTestId("step-finding").waitFor();
 await page.screenshot({ path: out("run") });

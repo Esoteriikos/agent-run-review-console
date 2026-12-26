@@ -4,6 +4,7 @@
 |---|---|
 | `reading-cost.json` | `uv run --project backend python study/reading_cost.py` |
 | `rule-accuracy.json` | `uv run --project backend python study/rule_accuracy.py`, after `study/traces.py` has fetched the traces |
+| `long-runs.json` | the `measure` workflow, which runs `uv run --project backend python study/load.py --page` for this version and for the one before it |
 | `timed-session-A.json`, `timed-session-B.json` | `uv run --project backend python study/timed_session.py --reader A` (then `B`), with the console running |
 
 `reading-cost.json` counts the characters read before the evidence for the first
