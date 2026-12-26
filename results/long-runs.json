@@ -1,0 +1,146 @@
+{
+  "command": "the measure workflow, .github/workflows/measure.yml",
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cores": 4,
+    "system": "Linux 7.0.0-1021-aws",
+    "python": "3.14.4"
+  },
+  "runs": {
+    "this version": [
+      {
+        "steps": 1000,
+        "upload_mb": 0.6,
+        "upload_s": 0.043,
+        "list_s": 0.001,
+        "open_s": 0.004,
+        "open_mb": 0.2,
+        "step_s": 0.001,
+        "compare_s": 0.027,
+        "server_peak_mb": 68,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 95,
+          "elements": 3583,
+          "jump_ms": 64,
+          "heap_mb": 6,
+          "compare_ms": 99
+        }
+      },
+      {
+        "steps": 10000,
+        "upload_mb": 5.9,
+        "upload_s": 0.414,
+        "list_s": 0.001,
+        "open_s": 0.033,
+        "open_mb": 1.7,
+        "step_s": 0.001,
+        "compare_s": 0.062,
+        "server_peak_mb": 101,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 133,
+          "elements": 8455,
+          "jump_ms": 82,
+          "heap_mb": 11,
+          "compare_ms": 199
+        }
+      },
+      {
+        "steps": 50000,
+        "upload_mb": 29.4,
+        "upload_s": 2.089,
+        "list_s": 0.001,
+        "open_s": 0.186,
+        "open_mb": 8.3,
+        "step_s": 0.001,
+        "compare_s": 0.291,
+        "server_peak_mb": 271,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 320,
+          "elements": 8455,
+          "jump_ms": 65,
+          "heap_mb": 14,
+          "compare_ms": 735
+        }
+      },
+      {
+        "steps": 100000,
+        "upload_mb": 58.9,
+        "upload_s": 4.18,
+        "list_s": 0.001,
+        "open_s": 0.383,
+        "open_mb": 16.6,
+        "step_s": 0.001,
+        "compare_s": 0.61,
+        "server_peak_mb": 429,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 545,
+          "elements": 8455,
+          "jump_ms": 82,
+          "heap_mb": 17,
+          "compare_ms": 1481
+        }
+      }
+    ],
+    "before (af6089a)": [
+      {
+        "steps": 1000,
+        "upload_mb": 0.6,
+        "upload_s": 0.039,
+        "list_s": 0.07,
+        "open_s": 0.029,
+        "open_mb": 0.7,
+        "step_s": 0.005,
+        "compare_s": 0.075,
+        "server_peak_mb": 67,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 197,
+          "elements": 12081,
+          "jump_ms": 49,
+          "heap_mb": 13,
+          "compare_ms": 362
+        }
+      },
+      {
+        "steps": 10000,
+        "upload_mb": 5.9,
+        "upload_s": 0.382,
+        "list_s": 0.799,
+        "open_s": 0.312,
+        "open_mb": 7.1,
+        "step_s": 0.037,
+        "compare_s": 3.681,
+        "server_peak_mb": 140,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 1631,
+          "elements": 120081,
+          "jump_ms": 298,
+          "heap_mb": 98,
+          "compare_ms": 6453
+        }
+      },
+      {
+        "steps": 50000,
+        "upload_mb": 29.4,
+        "upload_s": 3.77,
+        "list_s": 9.446,
+        "open_s": 3.409,
+        "open_mb": 35.5,
+        "step_s": 0.227,
+        "server_peak_mb": 437,
+        "page": {
+          "browser": "161.0.8219.4",
+          "open_ms": 11723,
+          "elements": 600069,
+          "jump_ms": 1387,
+          "heap_mb": 454
+        }
+      }
+    ]
+  }
+}

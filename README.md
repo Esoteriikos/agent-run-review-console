@@ -2,7 +2,7 @@
 
 A web console for agent traces that answers one question: at which step did this run go wrong?
 
-![A run open at the tool result the model ignored](docs/run.png)
+![A run open at the model call that asked for a missing file](docs/run.png)
 
 ## Quickstart
 
@@ -44,6 +44,8 @@ The format is detected from the content.
 | `openai_messages` | OpenAI chat transcripts with `tool_calls` and `tool` messages, as a list or under `messages` |
 | `agent_chat` | Multi-agent chats from AutoGen and Magentic-One: `history` with `role`, `name` and `content` |
 | `jsonl` | One step per line: `kind` (`model_call`, `tool_call`, `tool_result`, `error`), `name`, `started_at`, `ended_at`, `input`, `output`, `tokens_in`, `tokens_out` |
+
+Uploads can be up to 100 MB and 200,000 steps. `REVIEW_CONSOLE_MAX_UPLOAD_MB` and `REVIEW_CONSOLE_MAX_STEPS` change that. A damaged trace gets an answer that says what is wrong with it.
 
 ### What it shows
 
@@ -98,6 +100,25 @@ That is 7 times less text than reading the raw file from the top.
 
 These are counts, so they are the same on any hardware. Every run's outcome is in [`results/`](results/), and [`docs/writeup.md`](docs/writeup.md) has the full tables, the contribution of each rule and the trade-offs.
 
+### It stays quick on long runs
+
+A run of 50,000 steps (29 MB), next to the version before it was built for long runs, on the same machine:
+
+| What a person waits for | Before | Now |
+|---|---|---|
+| List of runs, three such runs stored | 9.4 s | **1 ms** |
+| Run opened in the browser | 11.7 s | **320 ms** |
+| Jump to the likely failure | 1.4 s | **65 ms** |
+| Comparison opened, two runs of 10,000 steps | 6.5 s | **199 ms** |
+
+A run of 100,000 steps opens in 545 ms, and two of them compare in 1.5 s.
+
+```
+uv run --project backend python study/load.py --page --out long-runs.json
+```
+
+Measured on Intel(R) Xeon(R) 6975P-C, 4 cores, Linux 7.0.0, Python 3.14.4, Chromium 161.0.8219.4, a GitHub Actions runner, by the [`measure`](.github/workflows/measure.yml) workflow. All sizes are in [`results/long-runs.json`](results/long-runs.json).
+
 ## Design
 
 The error in a log is rarely the step to blame. People mark the model call that caused it, a step or more earlier. So every rule returns two steps: the one to blame and the one where it shows.
@@ -106,6 +127,7 @@ The error in a log is rarely the step to blame. People mark the model call that 
 - **Blame follows the spans.** When agents are nested, the parent span decides who asked for a failed action.
 - **Weights come from people.** A rule counts as much as it was right on 176 other labelled runs. The page shows that figure next to each finding.
 - **No model as judge.** A finding states its reason, is the same every time, and needs no key and no cost per run.
+- **Long runs stay light.** The page loads an outline, fetches a step when it is selected and draws the rows in view. The findings are worked out once, at upload.
 - **Runs align on kind and tool name, then compare content,** so two runs line up even though model text differs every time.
 
 ## Development
