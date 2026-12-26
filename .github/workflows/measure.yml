@@ -1,0 +1,47 @@
+# Times the console on long runs, next to the version before it could handle them.
+# The numbers in results/long-runs.json come from the artifact of this workflow.
+name: measure
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - study/load.py
+      - study/long_runs.py
+      - frontend/scripts/long-run.mjs
+      - .github/workflows/measure.yml
+
+env:
+  BEFORE: af6089a6071cd3b68578ed84e3c85c3a6fabc0cd
+
+jobs:
+  long-runs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: uv sync --locked --project backend
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: |
+          git worktree add ../before "$BEFORE"
+          cd ../before/frontend && npm ci && npm run build
+      - run: uv run --project backend python study/load.py --page --out long-runs.json
+      - run: >
+          uv run --project backend python study/load.py --page --out long-runs.json
+          --root ../before --label "before (${BEFORE:0:7})" --steps 1000 10000 50000 --no-compare-above 10000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-runs
+          path: long-runs.json

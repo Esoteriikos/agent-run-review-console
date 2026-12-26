@@ -6,7 +6,7 @@ import { navigate } from "../routes";
 import { revealRow } from "../scroll";
 import Timeline from "../components/Timeline";
 import StepList from "../components/StepList";
-import StepInspector from "../components/StepInspector";
+import StepPanel from "../components/StepPanel";
 import JumpToFailure from "../components/JumpToFailure";
 
 export default function RunView({ id, initialStep }: { id: string; initialStep: number | null }) {
@@ -25,18 +25,17 @@ export default function RunView({ id, initialStep }: { id: string; initialStep: 
 
   // Also runs on load, so a link with ?step=N lands on the row.
   useEffect(() => {
-    if (run && selected !== null) revealRow(`step-row-${selected}`);
+    if (run && selected !== null) revealRow("step-row-", selected);
   }, [run, selected]);
 
   function select(index: number) {
     setSelected(index);
     navigate({ view: "run", id, step: index });
-    revealRow(`step-row-${index}`); // jumping again to the selected step does not re-run the effect
+    revealRow("step-row-", index); // jumping again to the selected step does not re-run the effect
   }
 
   if (error) return <p className="error-text">{error}</p>;
   if (!run) return <p className="muted">Loading…</p>;
-  const step = selected !== null ? (run.steps[selected] ?? null) : null;
 
   return (
     <div>
@@ -69,7 +68,7 @@ export default function RunView({ id, initialStep }: { id: string; initialStep: 
           findings={run.failures.findings}
           startAt={run.started_at}
         />
-        <StepInspector step={step} startAt={run.started_at} findings={run.failures.findings} onJump={select} />
+        <StepPanel runId={id} index={selected} startAt={run.started_at} findings={run.failures.findings} onJump={select} />
       </div>
     </div>
   );

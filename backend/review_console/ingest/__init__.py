@@ -14,6 +14,9 @@ from . import (
     openai_messages,
     otel_genai,
 )
+from .checks import MALFORMED, TooManySteps, TraceError, check
+
+__all__ = ["FORMATS", "TooManySteps", "TraceError", "detect", "load"]
 
 FORMATS = (
     "jsonl",
@@ -39,6 +42,8 @@ def detect(text: str) -> tuple[str, Any]:
         if jsonl_steps.looks_like(rows):
             return "jsonl", rows
         raise ValueError("JSONL lines are not steps (each needs a known 'kind')") from None
+    if isinstance(doc, dict) and jsonl_steps.looks_like([doc]):  # a file with one line
+        return "jsonl", [doc]
     if isinstance(doc, dict) and doc.get("source_format") in FORMATS and "steps" in doc:
         return "internal", doc
     if otel_genai.looks_like(doc):
@@ -61,8 +66,26 @@ def detect(text: str) -> tuple[str, Any]:
     raise ValueError("unrecognised trace format")
 
 
-def load(text: str, *, fmt: str | None = None, name: str | None = None) -> Run:
-    """Normalise an uploaded document. ``fmt`` forces a format; otherwise detect."""
+def load(
+    text: str, *, fmt: str | None = None, name: str | None = None, max_steps: int | None = None
+) -> Run:
+    """Normalise an uploaded document. ``fmt`` forces a format; otherwise detect.
+
+    Raises ``TraceError`` for anything that is not a readable trace.
+    """
+    try:
+        return check(_convert(text, fmt, name), max_steps)
+    except TraceError:
+        raise
+    except RecursionError:
+        raise TraceError("the document is nested too deeply") from None
+    except KeyError as e:
+        raise TraceError(f"a required field is missing: {e}") from e
+    except MALFORMED as e:
+        raise TraceError(str(e) or type(e).__name__) from e
+
+
+def _convert(text: str, fmt: str | None, name: str | None) -> Run:
     if fmt in (None, "", "auto"):
         fmt, doc = detect(text)
     else:

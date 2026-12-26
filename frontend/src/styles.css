@@ -84,6 +84,14 @@ table.grid tr.status-error td.name { color: var(--error); }
 .run-layout { display: grid; grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.2fr); gap: 16px; margin-top: 12px; }
 @media (max-width: 1000px) { .run-layout { grid-template-columns: 1fr; } }
 .step-list { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+/* A long list places rows by their number, so every row has the same height. */
+.step-list.long table { table-layout: fixed; min-width: 620px; }
+.step-list.long tbody tr:not(.gap) { height: var(--row-height); }
+.step-list.long td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.steps.long th:nth-child(1) { width: 70px; }
+.steps.long th:nth-child(2) { width: 90px; }
+.steps.long th:nth-child(3) { width: 100px; }
+.steps.long th:nth-child(5), .steps.long th:nth-child(6) { width: 76px; }
 .inspector dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 8px; }
 .inspector dt { color: var(--muted); }
 .inspector dd { margin: 0; }

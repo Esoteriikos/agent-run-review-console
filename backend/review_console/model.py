@@ -7,7 +7,7 @@ so the frontend can draw them on one axis without parsing dates.
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Literal
 
@@ -46,10 +46,36 @@ class Step:
     def duration_ms(self) -> int:
         return max(0, self.ended_at - self.started_at)
 
+    def outline(self) -> dict[str, Any]:
+        """What the timeline and the step list draw, without the content."""
+        return {
+            "index": self.index,
+            "kind": self.kind,
+            "name": self.name,
+            "started_at": self.started_at,
+            "ended_at": self.ended_at,
+            "duration_ms": self.duration_ms,
+            "status": self.status,
+            "tokens_in": self.tokens_in,
+            "tokens_out": self.tokens_out,
+        }
+
     def to_dict(self) -> dict[str, Any]:
-        d = asdict(self)
-        d["duration_ms"] = self.duration_ms
-        return d
+        # Not dataclasses.asdict: it copies every nested value, which is slow on long runs.
+        return {
+            **self.outline(),
+            "input": self.input,
+            "output": self.output,
+            "error": self.error,
+            "files": [vars(f) for f in self.files],
+            "attributes": self.attributes,
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> Step:
+        d = {k: v for k, v in d.items() if k != "duration_ms"}
+        d["files"] = [FileChange(**f) for f in d.get("files", [])]
+        return cls(**d)
 
 
 @dataclass
@@ -104,18 +130,12 @@ class Run:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Run:
-        steps = []
-        for s in d.get("steps", []):
-            s = dict(s)
-            s.pop("duration_ms", None)
-            s["files"] = [FileChange(**f) for f in s.get("files", [])]
-            steps.append(Step(**s))
         return cls(
             id=d["id"],
             name=d["name"],
             task=d.get("task", ""),
             source_format=d.get("source_format", "internal"),
-            steps=steps,
+            steps=[Step.from_dict(s) for s in d.get("steps", [])],
             metadata=d.get("metadata", {}),
         )
 

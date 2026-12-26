@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import type { Comparison, Run, Step } from "../api";
+import type { Comparison, Run, StepOutline } from "../api";
 import { api, ruleLabel } from "../api";
 import { fmtDuration, fmtTokens, kindLabel } from "../format";
 import { hrefFor, navigate } from "../routes";
 import { revealRow } from "../scroll";
-import StepInspector from "../components/StepInspector";
+import RowList from "../components/RowList";
+import StepPanel from "../components/StepPanel";
 
-function cell(step: Step | undefined, startAt: number) {
+function cell(step: StepOutline | undefined, startAt: number) {
   if (!step) return <td className="muted">—</td>;
   return (
     <td className={`status-${step.status}`}>
@@ -84,7 +85,7 @@ export default function CompareView({ a, b }: { a: string; b: string }) {
           disabled={cmp.first_difference === null}
           onClick={() => {
             setRow(cmp.first_difference);
-            revealRow(`pair-${cmp.first_difference}`);
+            if (cmp.first_difference !== null) revealRow("pair-", cmp.first_difference);
           }}
           data-testid="first-difference"
         >
@@ -101,17 +102,24 @@ export default function CompareView({ a, b }: { a: string; b: string }) {
           </span>
         )}
       </div>
-      <div className="step-list" style={{ marginTop: 12, maxHeight: "50vh" }}>
-        <table className="grid" data-testid="compare-table">
-          <thead>
+      <div style={{ marginTop: 12 }}>
+        <RowList
+          prefix="pair-"
+          testId="compare-table"
+          className="pairs"
+          maxHeight="50vh"
+          count={cmp.pairs.length}
+          rowHeight={56}
+          head={
             <tr>
               <th>A: {cmp.a.name}</th>
               <th className="match">match</th>
               <th>B: {cmp.b.name}</th>
             </tr>
-          </thead>
-          <tbody>
-            {cmp.pairs.map((p, i) => (
+          }
+          row={(i) => {
+            const p = cmp.pairs[i];
+            return (
               <tr
                 key={i}
                 id={`pair-${i}`}
@@ -123,14 +131,14 @@ export default function CompareView({ a, b }: { a: string; b: string }) {
                 <td className="match">{MATCH_LABEL[p.match]}</td>
                 {cell(p.b !== null ? runB.steps[p.b] : undefined, runB.started_at)}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            );
+          }}
+        />
       </div>
       {pair && (
         <div className="pair-inspectors">
-          <StepInspector step={pair.a !== null ? runA.steps[pair.a] : null} startAt={runA.started_at} findings={cmp.a_failures.findings} />
-          <StepInspector step={pair.b !== null ? runB.steps[pair.b] : null} startAt={runB.started_at} findings={cmp.b_failures.findings} />
+          <StepPanel runId={a} index={pair.a} startAt={runA.started_at} findings={cmp.a_failures.findings} />
+          <StepPanel runId={b} index={pair.b} startAt={runB.started_at} findings={cmp.b_failures.findings} />
         </div>
       )}
     </div>
