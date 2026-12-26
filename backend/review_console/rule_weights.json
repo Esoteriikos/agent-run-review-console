@@ -1,0 +1,17 @@
+{
+ "command": "study/rule_accuracy.py --fit",
+ "runs": "dev",
+ "weights": {
+  "failed_action": 0.363,
+  "named_not_called": 0.326,
+  "never_used_tools": 0.625,
+  "undeclared_argument": 0.207,
+  "invented_data": 0.46,
+  "next_speaker_complains": 0.315,
+  "empty_result": 0.322,
+  "off_target_page": 0.203,
+  "retry_loop": 0.048,
+  "ignored_result": 0.034,
+  "task_drift": 0.023
+ }
+}

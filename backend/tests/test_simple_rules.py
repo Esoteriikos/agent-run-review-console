@@ -1,6 +1,6 @@
 import pytest
 
-from review_console.heuristics import (
+from simple_rules import (
     distinctive_words,
     find_failures,
     first_error,
