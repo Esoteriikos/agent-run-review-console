@@ -38,8 +38,11 @@ The format is detected from the content.
 | Format | What it is |
 |---|---|
 | `otel` | OpenTelemetry spans with `gen_ai.*` attributes, as a span list or an OTLP JSON export |
+| `otel` | OpenInference spans (`openinference.span.kind`), as written by Phoenix and smolagents, flat or nested |
 | `langsmith` | LangSmith and LangChain run trees (`run_type`, `child_runs`) |
 | `anthropic_messages` | Messages API transcripts with `tool_use` and `tool_result` blocks |
+| `openai_messages` | OpenAI chat transcripts with `tool_calls` and `tool` messages, as a list or under `messages` |
+| `agent_chat` | Multi-agent chats from AutoGen and Magentic-One: `history` with `role`, `name` and `content` |
 | `jsonl` | One step per line: `kind` (`model_call`, `tool_call`, `tool_result`, `error`), `name`, `started_at`, `ended_at`, `input`, `output`, `tokens_in`, `tokens_out` |
 
 ### What it shows

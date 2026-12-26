@@ -6,9 +6,24 @@ import json
 from typing import Any
 
 from ..model import Run
-from . import anthropic_messages, jsonl_steps, langsmith, otel_genai
+from . import (
+    agent_chat,
+    anthropic_messages,
+    jsonl_steps,
+    langsmith,
+    openai_messages,
+    otel_genai,
+)
 
-FORMATS = ("jsonl", "otel", "langsmith", "anthropic_messages", "internal")
+FORMATS = (
+    "jsonl",
+    "otel",
+    "langsmith",
+    "anthropic_messages",
+    "openai_messages",
+    "agent_chat",
+    "internal",
+)
 
 
 def detect(text: str) -> tuple[str, Any]:
@@ -30,6 +45,10 @@ def detect(text: str) -> tuple[str, Any]:
         return "otel", doc
     if langsmith.looks_like(doc):
         return "langsmith", doc
+    if agent_chat.looks_like(doc):
+        return "agent_chat", doc
+    if openai_messages.looks_like(doc):
+        return "openai_messages", doc
     if anthropic_messages.looks_like(doc):
         return "anthropic_messages", doc
     if (
@@ -66,6 +85,10 @@ def load(text: str, *, fmt: str | None = None, name: str | None = None) -> Run:
         return langsmith.convert(doc, name=name)
     if fmt == "anthropic_messages":
         return anthropic_messages.convert(doc, name=name)
+    if fmt == "openai_messages":
+        return openai_messages.convert(doc, name=name)
+    if fmt == "agent_chat":
+        return agent_chat.convert(doc, name=name)
     run = Run.from_dict(doc)
     if name:
         run.name = name
