@@ -8,28 +8,28 @@
    "search_finds_step": 3,
    "top_to_bottom_chars": 12758,
    "search_then_read_chars": 1819,
-   "console_chars": 116
+   "console_chars": 346
   },
   "retry_loop": {
    "runs": 2,
    "search_finds_step": 0,
    "top_to_bottom_chars": 12255,
    "search_then_read_chars": 12255,
-   "console_chars": 314
+   "console_chars": 444
   },
   "ignored_result": {
    "runs": 2,
    "search_finds_step": 2,
    "top_to_bottom_chars": 18634,
    "search_then_read_chars": 1778,
-   "console_chars": 420
+   "console_chars": 408
   },
   "task_drift": {
    "runs": 2,
    "search_finds_step": 0,
    "top_to_bottom_chars": 12321,
    "search_then_read_chars": 12321,
-   "console_chars": 500
+   "console_chars": 494
   }
  },
  "runs": [
@@ -42,7 +42,7 @@
    "search_then_read_chars": 3194,
    "search_finds_step": true,
    "rounds_visited_by_search": 1,
-   "console_chars": 189
+   "console_chars": 548
   },
   {
    "file": "03-first-error-jsonl.jsonl",
@@ -53,7 +53,7 @@
    "search_then_read_chars": 1819,
    "search_finds_step": true,
    "rounds_visited_by_search": 2,
-   "console_chars": 110
+   "console_chars": 224
   },
   {
    "file": "04-first-error-langsmith.json",
@@ -64,7 +64,7 @@
    "search_then_read_chars": 1326,
    "search_finds_step": true,
    "rounds_visited_by_search": 1,
-   "console_chars": 116
+   "console_chars": 346
   },
   {
    "file": "05-retry-loop-jsonl.jsonl",
@@ -75,7 +75,7 @@
    "search_then_read_chars": 11567,
    "search_finds_step": false,
    "rounds_visited_by_search": 0,
-   "console_chars": 323
+   "console_chars": 457
   },
   {
    "file": "06-retry-loop-anthropic_messages.json",
@@ -86,7 +86,7 @@
    "search_then_read_chars": 12943,
    "search_finds_step": false,
    "rounds_visited_by_search": 0,
-   "console_chars": 305
+   "console_chars": 431
   },
   {
    "file": "07-ignored-result-jsonl.jsonl",
@@ -97,7 +97,7 @@
    "search_then_read_chars": 595,
    "search_finds_step": true,
    "rounds_visited_by_search": 1,
-   "console_chars": 300
+   "console_chars": 288
   },
   {
    "file": "08-ignored-result-otel.json",
@@ -108,7 +108,7 @@
    "search_then_read_chars": 2962,
    "search_finds_step": true,
    "rounds_visited_by_search": 1,
-   "console_chars": 540
+   "console_chars": 528
   },
   {
    "file": "09-task-drift-jsonl.jsonl",
@@ -119,7 +119,7 @@
    "search_then_read_chars": 7403,
    "search_finds_step": false,
    "rounds_visited_by_search": 0,
-   "console_chars": 392
+   "console_chars": 386
   },
   {
    "file": "10-task-drift-langsmith.json",
@@ -130,7 +130,7 @@
    "search_then_read_chars": 17239,
    "search_finds_step": false,
    "rounds_visited_by_search": 0,
-   "console_chars": 608
+   "console_chars": 602
   }
  ]
 }

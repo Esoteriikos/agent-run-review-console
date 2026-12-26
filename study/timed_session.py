@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 from review_console import ingest  # noqa: E402
 from review_console.model import Run, parse_time_ms  # noqa: E402
+from review_console.rules import find_failures  # noqa: E402
 
 
 def steps_meant(answer: str, run: Run) -> set[int]:
@@ -42,6 +43,13 @@ def steps_meant(answer: str, run: Run) -> set[int]:
     except ValueError:
         return set()
     return {s.index for s in run.steps if t in (s.started_at, s.ended_at)}
+
+
+def accepted(run: Run, known: int) -> set[int]:
+    """The known step, or the model call that caused it when the run shows one."""
+    jump = find_failures(run)["jump"]
+    pair = {jump["step_index"], jump["evidence_index"]} if jump else set()
+    return pair if known in pair else {known}
 
 
 def upload(url: str, raw: str, name: str) -> str:
@@ -89,7 +97,7 @@ def main() -> int:
                     "heuristic": entry["planted"]["heuristic"],
                     "how": how,
                     "seconds": round(seconds, 1),
-                    "correct": entry["planted"]["step_index"] in meant,
+                    "correct": bool(accepted(run, entry["planted"]["step_index"]) & meant),
                 }
             )
 

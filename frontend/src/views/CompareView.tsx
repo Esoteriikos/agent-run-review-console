@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Comparison, Run, Step } from "../api";
-import { api } from "../api";
+import { api, ruleLabel } from "../api";
 import { fmtDuration, fmtTokens, kindLabel } from "../format";
 import { hrefFor, navigate } from "../routes";
 import { revealRow } from "../scroll";
@@ -90,14 +90,14 @@ export default function CompareView({ a, b }: { a: string; b: string }) {
         >
           {cmp.first_difference === null ? "No difference" : `Jump to first difference (row ${cmp.first_difference})`}
         </button>
-        {cmp.a_failures.earliest && (
+        {cmp.a_failures.jump && (
           <span className="badge finding">
-            A fails first at #{cmp.a_failures.earliest.step_index} ({cmp.a_failures.earliest.heuristic.replace("_", " ")})
+            A likely fails at #{cmp.a_failures.jump.step_index} ({ruleLabel(cmp.a_failures.jump)})
           </span>
         )}
-        {cmp.b_failures.earliest && (
+        {cmp.b_failures.jump && (
           <span className="badge finding">
-            B fails first at #{cmp.b_failures.earliest.step_index} ({cmp.b_failures.earliest.heuristic.replace("_", " ")})
+            B likely fails at #{cmp.b_failures.jump.step_index} ({ruleLabel(cmp.b_failures.jump)})
           </span>
         )}
       </div>

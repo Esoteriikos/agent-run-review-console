@@ -39,11 +39,11 @@ describe("StepInspector", () => {
         step={step}
         startAt={0}
         onJump={onJump}
-        findings={[{ heuristic: "ignored_result", step_index: 7, reason: "ignored", end_index: null, related: [8] }]}
+        findings={[{ rule: "ignored_result", step_index: 8, evidence_index: 7, reason: "ignored", related: [], weight: 0.03 }]}
       />,
     );
     expect(screen.getByText("Error")).toBeInTheDocument();
-    expect(screen.getByTestId("step-finding")).toHaveTextContent("first ignored tool result");
+    expect(screen.getByTestId("step-finding")).toHaveTextContent("ignored tool result");
     screen.getByRole("button", { name: "#8" }).click();
     expect(onJump).toHaveBeenCalledWith(8);
   });

@@ -35,11 +35,12 @@ from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 
 import traces
+from simple_rules import find_failures as simple_failures
+from traces import DATA, DATASETS, ROOT, Labelled
+
 from review_console import ingest
 from review_console.model import Step, text_of
 from review_console.rules import RULES, WEIGHTS, Hit, first_hits, rank
-from simple_rules import find_failures as simple_failures
-from traces import DATA, DATASETS, ROOT, Labelled
 
 WEIGHTS_FILE = ROOT / "backend" / "review_console" / "rule_weights.json"
 SEARCH = re.compile(r"error|exception|traceback|fail|denied|not found|timeout", re.IGNORECASE)

@@ -24,16 +24,20 @@ export interface Step {
 }
 
 export interface Finding {
-  heuristic: string;
+  rule: string;
+  /** The step to blame. */
   step_index: number;
+  /** The step where the mistake can be seen, often a later one. */
+  evidence_index: number;
   reason: string;
-  end_index: number | null;
-  related: number[] | null;
+  related: number[];
+  /** How often this rule was right on labelled runs, 0 to 1. */
+  weight: number;
 }
 
 export interface Failures {
   findings: Finding[];
-  earliest: Finding | null;
+  jump: Finding | null;
 }
 
 export interface RunSummary {
@@ -48,7 +52,7 @@ export interface RunSummary {
   tokens_in: number;
   tokens_out: number;
   error_count: number;
-  earliest_failure?: Finding | null;
+  failure?: Finding | null;
 }
 
 export interface Run extends RunSummary {
@@ -76,12 +80,21 @@ export interface Comparison {
   b_failures: Failures;
 }
 
-export const HEURISTIC_LABELS: Record<string, string> = {
-  first_error: "first error",
-  retry_loop: "first retry loop",
-  ignored_result: "first ignored tool result",
-  task_drift: "first drift from the task",
+export const RULE_LABELS: Record<string, string> = {
+  failed_action: "failed action",
+  named_not_called: "tool named, not called",
+  never_used_tools: "never used a tool",
+  undeclared_argument: "unknown argument",
+  invented_data: "made-up values",
+  next_speaker_complains: "next step complains",
+  empty_result: "empty result",
+  off_target_page: "page misses the request",
+  retry_loop: "retry loop",
+  ignored_result: "ignored tool result",
+  task_drift: "drift from the task",
 };
+
+export const ruleLabel = (f: Finding) => RULE_LABELS[f.rule] ?? f.rule;
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {

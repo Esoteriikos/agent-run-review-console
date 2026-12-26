@@ -29,7 +29,7 @@ def test_health_and_formats(client):
     r = client.get("/api/health")
     assert r.status_code == 200 and r.json()["ok"] is True and r.json()["runs"] == 0
     f = client.get("/api/formats").json()
-    assert "otel" in f["formats"] and "retry_loop" in f["heuristics"]
+    assert "otel" in f["formats"] and "retry_loop" in f["rules"]
 
 
 @pytest.mark.parametrize("name", fixture_names())
@@ -42,9 +42,10 @@ def test_upload_each_fixture_as_raw_body(client, name, manifest):
     assert body["step_count"] == entry["step_count"]
     planted = entry["planted"]
     if planted:
-        assert body["failures"]["earliest"]["step_index"] == planted["step_index"]
+        jump = body["failures"]["jump"]
+        assert planted["step_index"] in (jump["step_index"], jump["evidence_index"])
     else:
-        assert body["failures"]["earliest"] is None
+        assert body["failures"]["jump"] is None
 
 
 def test_upload_as_multipart_file_and_forced_format(client):
@@ -74,9 +75,9 @@ def test_fixtures_are_loaded_on_startup_and_listed(demo):
     names = sorted(r["name"] for r in runs)
     assert names[0] == "01-clean-jsonl" and names[-1] == "10-task-drift-langsmith"
     clean = next(r for r in runs if r["name"] == "01-clean-jsonl")
-    assert clean["earliest_failure"] is None
+    assert clean["failure"] is None
     loop = next(r for r in runs if r["name"] == "05-retry-loop-jsonl")
-    assert loop["earliest_failure"]["heuristic"] == "retry_loop"
+    assert loop["failure"]["rule"] == "retry_loop"
 
 
 def test_get_run_steps_step_and_failures(demo):
@@ -85,10 +86,10 @@ def test_get_run_steps_step_and_failures(demo):
     )
     run = demo.get(f"/api/runs/{run_id}").json()
     assert len(run["steps"]) == run["step_count"]
-    assert run["failures"]["earliest"]["heuristic"] == "ignored_result"
+    assert run["failures"]["jump"]["rule"] == "ignored_result"
     steps = demo.get(f"/api/runs/{run_id}/steps", params={"kind": "tool_call"}).json()
     assert steps and all(s["kind"] == "tool_call" for s in steps)
-    idx = run["failures"]["earliest"]["step_index"]
+    idx = run["failures"]["jump"]["evidence_index"]
     step = demo.get(f"/api/runs/{run_id}/steps/{idx}").json()
     assert step["index"] == idx and step["kind"] == "tool_result"
     assert demo.get(f"/api/runs/{run_id}/steps/9999").status_code == 404
@@ -102,7 +103,7 @@ def test_compare_and_delete(demo):
     res = demo.get("/api/compare", params={"a": a, "b": b}).json()
     assert res["a"]["id"] == a and res["b"]["id"] == b
     assert len(res["pairs"]) >= max(res["a"]["step_count"], res["b"]["step_count"])
-    assert res["b_failures"]["earliest"]["heuristic"] == "retry_loop"
+    assert res["b_failures"]["jump"]["rule"] == "retry_loop"
     assert demo.get("/api/compare", params={"a": a, "b": "missing"}).status_code == 404
     assert demo.delete(f"/api/runs/{a}").status_code == 204
     assert demo.delete(f"/api/runs/{a}").status_code == 404
@@ -128,7 +129,7 @@ def test_cli_inspect_prints_failures(capsys):
     rc = main(["inspect", str(RUNS / "03-first-error-jsonl.jsonl")])
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["failures"]["earliest"]["heuristic"] == "first_error"
+    assert out["failures"]["jump"]["rule"] == "failed_action"
     rc = main(["inspect", str(RUNS / "manifest-does-not-exist.json")])
     assert rc == 1
 

@@ -13,8 +13,8 @@ from starlette.datastructures import UploadFile
 
 from . import __version__, ingest
 from .compare import align
-from .heuristics import HEURISTICS, find_failures
 from .model import Run
+from .rules import RULES, find_failures
 from .store import Store
 
 # Read by hand in `upload`, so the API docs need telling what the body can be.
@@ -76,7 +76,7 @@ def create_app(
 
     @app.get("/api/formats")
     def formats() -> dict[str, Any]:
-        return {"formats": list(ingest.FORMATS), "heuristics": list(HEURISTICS)}
+        return {"formats": list(ingest.FORMATS), "rules": list(RULES)}
 
     @app.post("/api/runs", status_code=201, openapi_extra=UPLOAD_BODY)
     async def upload(
@@ -108,7 +108,7 @@ def create_app(
         out = []
         for summary in store.list():
             run = store.get(summary["id"])
-            summary["earliest_failure"] = find_failures(run)["earliest"] if run else None
+            summary["failure"] = find_failures(run)["jump"] if run else None
             out.append(summary)
         return out
 

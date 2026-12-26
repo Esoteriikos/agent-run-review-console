@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import ingest
-from .heuristics import find_failures
+from .rules import find_failures
 
 
 def main(argv: list[str] | None = None) -> int:

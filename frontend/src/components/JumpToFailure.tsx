@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Failures } from "../api";
-import { HEURISTIC_LABELS } from "../api";
+import { ruleLabel } from "../api";
 
 export interface JumpToFailureProps {
   failures: Failures;
@@ -8,9 +8,9 @@ export interface JumpToFailureProps {
 }
 
 export default function JumpToFailure({ failures, onJump }: JumpToFailureProps) {
-  const [choice, setChoice] = useState<string>("earliest");
-  const chosen =
-    choice === "earliest" ? failures.earliest : (failures.findings.find((f) => f.heuristic === choice) ?? null);
+  const [picked, setPicked] = useState(0);
+  // Findings come most likely first, so the first one is the default jump.
+  const chosen = failures.findings[picked] ?? null;
   return (
     <div className="jump" data-testid="jump">
       <button
@@ -19,27 +19,37 @@ export default function JumpToFailure({ failures, onJump }: JumpToFailureProps) 
         onClick={() => chosen && onJump(chosen.step_index)}
         data-testid="jump-button"
       >
-        {chosen ? `Jump to first failure (#${chosen.step_index})` : "No failure found"}
+        {chosen ? `Jump to ${picked === 0 ? "likely failure" : "finding"} (#${chosen.step_index})` : "No failure found"}
       </button>
-      <label>
-        heuristic{" "}
-        <select value={choice} onChange={(e) => setChoice(e.target.value)} data-testid="jump-select">
-          <option value="earliest">earliest of all</option>
-          {failures.findings.map((f) => (
-            <option key={f.heuristic} value={f.heuristic}>
-              {HEURISTIC_LABELS[f.heuristic] ?? f.heuristic} (#{f.step_index})
-            </option>
-          ))}
-        </select>
-      </label>
+      {failures.findings.length > 1 && (
+        <label>
+          finding{" "}
+          <select value={picked} onChange={(e) => setPicked(Number(e.target.value))} data-testid="jump-select">
+            {failures.findings.map((f, i) => (
+              <option key={f.rule} value={i}>
+                {i + 1}. {ruleLabel(f)} (#{f.step_index})
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       {chosen && (
         <span className="reason" data-testid="jump-reason">
-          <strong>{HEURISTIC_LABELS[chosen.heuristic] ?? chosen.heuristic}:</strong> {chosen.reason}
+          <strong>{ruleLabel(chosen)}:</strong> {chosen.reason}
+          {chosen.evidence_index !== chosen.step_index && (
+            <>
+              {" "}
+              <button onClick={() => onJump(chosen.evidence_index)} data-testid="jump-evidence">
+                seen at #{chosen.evidence_index}
+              </button>
+            </>
+          )}{" "}
+          <span className="muted" title="Share of labelled public runs in which this rule named the marked step">
+            right in {Math.round(chosen.weight * 100)}% of labelled runs
+          </span>
         </span>
       )}
-      {!chosen && failures.findings.length === 0 && (
-        <span className="reason">None of the four heuristics fired on this run.</span>
-      )}
+      {!chosen && <span className="reason">No rule fired on this run.</span>}
     </div>
   );
 }

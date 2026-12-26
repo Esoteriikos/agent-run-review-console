@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Finding, Step, StepKind } from "../api";
-import { HEURISTIC_LABELS } from "../api";
+import { ruleLabel } from "../api";
 import { fmtDuration, fmtTokens } from "../format";
 
 const LANES: StepKind[] = ["model_call", "tool_call", "tool_result", "error"];
@@ -89,10 +89,10 @@ export default function Timeline({ steps, selected, onSelect, findings = [], wid
         if (!s) return null;
         const xf = x(s.started_at);
         return (
-          <g key={f.heuristic} className="finding" data-testid={`finding-${f.heuristic}`}>
+          <g key={f.rule} className="finding" data-testid={`finding-${f.rule}`}>
             <line x1={xf} x2={xf} y1={4} y2={top + LANES.length * laneH} />
             <text x={xf + 3} y={13}>
-              {HEURISTIC_LABELS[f.heuristic] ?? f.heuristic} (#{f.step_index})
+              {ruleLabel(f)} (#{f.step_index})
             </text>
           </g>
         );

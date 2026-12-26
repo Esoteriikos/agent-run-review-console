@@ -1,5 +1,5 @@
 import type { Finding, Step } from "../api";
-import { HEURISTIC_LABELS } from "../api";
+import { ruleLabel } from "../api";
 import { fmtDuration, kindLabel, pretty } from "../format";
 import FileDiff from "./FileDiff";
 
@@ -18,7 +18,8 @@ export default function StepInspector({ step, startAt, findings = [], onJump }: 
       </div>
     );
   }
-  const mine = findings.filter((f) => f.step_index === step.index || f.related?.includes(step.index));
+  const stepsOf = (f: Finding) => [...new Set([f.step_index, f.evidence_index, ...f.related])];
+  const mine = findings.filter((f) => stepsOf(f).includes(step.index));
   return (
     <div className="panel inspector" data-testid="inspector">
       <h2 style={{ marginTop: 0 }}>
@@ -27,13 +28,13 @@ export default function StepInspector({ step, startAt, findings = [], onJump }: 
         {step.status === "error" && <span className="badge error"> error</span>}
       </h2>
       {mine.map((f) => (
-        <div key={f.heuristic} className="jump" data-testid="step-finding">
-          <span className="badge finding">{HEURISTIC_LABELS[f.heuristic] ?? f.heuristic}</span>
+        <div key={f.rule} className="jump" data-testid="step-finding">
+          <span className="badge finding">{ruleLabel(f)}</span>
           <span className="reason">{f.reason}</span>
-          {f.related && onJump && (
+          {onJump && stepsOf(f).length > 1 && (
             <span>
-              related:{" "}
-              {f.related
+              also see:{" "}
+              {stepsOf(f)
                 .filter((i) => i !== step.index)
                 .map((i) => (
                   <button key={i} onClick={() => onJump(i)}>

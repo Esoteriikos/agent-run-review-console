@@ -1,15 +1,22 @@
+"""The baseline the rules are compared with."""
+
+import sys
+
 import pytest
 
-from simple_rules import (
-    distinctive_words,
+from review_console.model import Run, Step
+from review_console.words import distinctive_words
+from tests.conftest import ROOT, fixture_names, load_fixture
+
+sys.path.insert(0, str(ROOT / "study"))
+
+from simple_rules import (  # noqa: E402
     find_failures,
     first_error,
     ignored_result,
     retry_loop,
     task_drift,
 )
-from review_console.model import Run, Step
-from tests.conftest import fixture_names, load_fixture
 
 
 @pytest.mark.parametrize("name", fixture_names())

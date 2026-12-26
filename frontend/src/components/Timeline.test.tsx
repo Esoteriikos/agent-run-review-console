@@ -14,7 +14,7 @@ describe("Timeline", () => {
     );
     expect(container.querySelectorAll("rect.step")).toHaveLength(run.steps.length);
     expect(container.querySelectorAll("rect.step.kind-model_call").length).toBeGreaterThan(5);
-    expect(screen.getByTestId("finding-ignored_result").textContent).toContain("#32");
+    expect(screen.getByTestId("finding-ignored_result").textContent).toContain("#33");
     // token labels appear on model calls
     expect(container.querySelectorAll("text.tokens").length).toBeGreaterThan(0);
   });

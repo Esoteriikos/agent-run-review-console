@@ -1,4 +1,5 @@
 import type { Finding, Step } from "../api";
+import { ruleLabel } from "../api";
 import { fmtDuration, fmtTokens, kindLabel } from "../format";
 
 export interface StepListProps {
@@ -12,7 +13,7 @@ export interface StepListProps {
 export default function StepList({ steps, selected, onSelect, findings = [], startAt }: StepListProps) {
   const marks = new Map<number, string[]>();
   for (const f of findings) {
-    marks.set(f.step_index, [...(marks.get(f.step_index) ?? []), f.heuristic]);
+    marks.set(f.step_index, [...(marks.get(f.step_index) ?? []), ruleLabel(f)]);
   }
   return (
     <div className="step-list" data-testid="step-list">
@@ -49,7 +50,7 @@ export default function StepList({ steps, selected, onSelect, findings = [], sta
                 {s.status === "error" && <span className="badge error">error</span>}{" "}
                 {(marks.get(s.index) ?? []).map((h) => (
                   <span key={h} className="badge finding">
-                    {h.replace("_", " ")}
+                    {h}
                   </span>
                 ))}
               </td>
