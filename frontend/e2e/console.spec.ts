@@ -40,6 +40,7 @@ test("every sample run leads to the step the manifest names", async ({ page }) =
     const name = r.file.replace(/\.(json|jsonl)$/, "");
     await page.goto("/");
     await page.getByRole("link", { name, exact: true }).click();
+    await expect(page.getByTestId("jump-button")).toBeEnabled();
     const seenAt = page.getByTestId("jump-evidence");
     await ((await seenAt.count()) ? seenAt : page.getByTestId("jump-button")).click();
     await expect(page.getByTestId("inspector")).toContainText(`Step ${r.planted!.step_index}:`);

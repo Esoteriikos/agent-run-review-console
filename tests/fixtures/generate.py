@@ -29,8 +29,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "tests" / "fixtures" / "runs"
 sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "study")]
 
-from review_console import ingest  # noqa: E402
 from simple_rules import find_failures  # noqa: E402
+
+from review_console import ingest  # noqa: E402
 
 T0 = datetime(2026, 12, 20, 9, 0, 0, tzinfo=UTC)
 MODEL = "claude-sonnet-4-5"
