@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import UploadFile
 
 from . import __version__, ingest
 from .compare import align
@@ -16,7 +17,22 @@ from .heuristics import HEURISTICS, find_failures
 from .model import Run
 from .store import Store
 
-UPLOAD_FILE = File(None)
+# Read by hand in `upload`, so the API docs need telling what the body can be.
+UPLOAD_BODY = {
+    "requestBody": {
+        "required": True,
+        "content": {
+            "multipart/form-data": {
+                "schema": {
+                    "type": "object",
+                    "required": ["file"],
+                    "properties": {"file": {"type": "string", "format": "binary"}},
+                }
+            },
+            "application/json": {"schema": {}},
+        },
+    }
+}
 
 FIXTURE_DIR_DEFAULT = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "runs"
 STATIC_DIR_DEFAULT = Path(__file__).resolve().parents[2] / "frontend" / "dist"
@@ -62,14 +78,18 @@ def create_app(
     def formats() -> dict[str, Any]:
         return {"formats": list(ingest.FORMATS), "heuristics": list(HEURISTICS)}
 
-    @app.post("/api/runs", status_code=201)
+    @app.post("/api/runs", status_code=201, openapi_extra=UPLOAD_BODY)
     async def upload(
         request: Request,
         format: str | None = Query(None, alias="format"),
         name: str | None = None,
-        file: UploadFile | None = UPLOAD_FILE,
     ) -> dict[str, Any]:
-        if file is not None:
+        # Only a multipart body is a form. curl labels any --data-binary body as
+        # urlencoded, so every other content type is taken as the trace itself.
+        if request.headers.get("content-type", "").startswith("multipart/form-data"):
+            file = (await request.form()).get("file")
+            if not isinstance(file, UploadFile):
+                raise HTTPException(400, "the form has no 'file' field")
             text = (await file.read()).decode("utf-8", errors="replace")
             name = name or (Path(file.filename).stem if file.filename else None)
         else:
