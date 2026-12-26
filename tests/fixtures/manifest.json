@@ -1,5 +1,5 @@
 {
- "generator": "fixtures/generate.py",
+ "generator": "tests/fixtures/generate.py",
  "seed": 20261225,
  "runs": [
   {

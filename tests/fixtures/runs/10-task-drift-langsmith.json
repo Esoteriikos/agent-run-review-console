@@ -14,7 +14,7 @@
  "error": null,
  "extra": {
   "metadata": {
-   "generator": "fixtures/generate.py"
+   "generator": "tests/fixtures/generate.py"
   }
  },
  "child_runs": [

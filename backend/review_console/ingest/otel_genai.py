@@ -98,6 +98,17 @@ def looks_like(doc: Any) -> bool:
     return hits >= max(1, len(sample) // 2)
 
 
+def _span_times(span: dict[str, Any]) -> tuple[int, int]:
+    """Start and end in ms. ``*UnixNano`` fields are always nanoseconds; others are guessed."""
+    if "startTimeUnixNano" in span:
+        start = int(span["startTimeUnixNano"]) // 1_000_000
+        end = int(span.get("endTimeUnixNano") or span["startTimeUnixNano"]) // 1_000_000
+        return start, end
+    start = parse_time_ms(span.get("start_time", span.get("startTime")))
+    end = parse_time_ms(span.get("end_time", span.get("endTime"))) or start
+    return start, end
+
+
 def _status_is_error(span: dict[str, Any]) -> bool:
     st = span.get("status")
     if isinstance(st, dict):
@@ -129,13 +140,7 @@ def convert(doc: Any, *, name: str | None = None) -> Run:
     for span in spans:
         a = attributes_of(span)
         op = a.get("gen_ai.operation.name")
-        start = parse_time_ms(
-            span.get("startTimeUnixNano", span.get("start_time", span.get("startTime")))
-        )
-        end = (
-            parse_time_ms(span.get("endTimeUnixNano", span.get("end_time", span.get("endTime"))))
-            or start
-        )
+        start, end = _span_times(span)
         is_err = _status_is_error(span)
         err_msg = _status_message(span) or (str(a["error.type"]) if a.get("error.type") else None)
         tokens_in = to_int(a.get("gen_ai.usage.input_tokens", a.get("gen_ai.usage.prompt_tokens")))

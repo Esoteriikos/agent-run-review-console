@@ -1,5 +1,5 @@
 # ruff: noqa: E501 UP031
-"""Generate ten synthetic agent runs with planted failures.
+"""Generate the ten sample agent runs, each with one known bad step.
 
 Deterministic (fixed seed). Each run is a coding-agent story: a task, model
 outputs that talk about the task, tool calls (read, search, edit, run tests)
@@ -7,8 +7,8 @@ and their results. One failure of a known kind is planted at a known step, and
 ``manifest.json`` records where. The runs are written in four formats so the
 converters are exercised too.
 
-    python fixtures/generate.py          # writes fixtures/runs/*.json|jsonl and manifest.json
-    python fixtures/generate.py --check  # regenerate to a temp dir and compare with the committed files
+    python tests/fixtures/generate.py          # writes tests/fixtures/runs/* and manifest.json
+    python tests/fixtures/generate.py --check  # regenerate to a temp dir and compare with the committed files
 
 Run from the repository root. Uses only the standard library plus the backend
 package (added to sys.path) for the self-check of planted indices.
@@ -25,8 +25,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "fixtures" / "runs"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "tests" / "fixtures" / "runs"
 sys.path.insert(0, str(ROOT / "backend"))
 
 from review_console import ingest  # noqa: E402
@@ -477,7 +477,7 @@ def iso(ms: int) -> str:
 
 
 def write_jsonl(story: Story) -> str:
-    rows = [{"run": {"name": story.name, "task": story.task, "generator": "fixtures/generate.py"}}]
+    rows = [{"run": {"name": story.name, "task": story.task, "generator": "tests/fixtures/generate.py"}}]
     for ev in story.events:
         row: dict[str, Any] = {
             "kind": ev.kind,
@@ -628,7 +628,7 @@ def write_otel(story: Story) -> str:
         "resourceSpans": [
             {
                 "resource": {"attributes": [_attr("service.name", "coding-agent")]},
-                "scopeSpans": [{"scope": {"name": "fixtures/generate.py"}, "spans": spans}],
+                "scopeSpans": [{"scope": {"name": "tests/fixtures/generate.py"}, "spans": spans}],
             }
         ]
     }
@@ -731,7 +731,7 @@ def write_langsmith(story: Story) -> str:
         "inputs": {"input": story.task},
         "outputs": {"output": "(final answer)"},
         "error": None,
-        "extra": {"metadata": {"generator": "fixtures/generate.py"}},
+        "extra": {"metadata": {"generator": "tests/fixtures/generate.py"}},
         "child_runs": children,
     }
     return json.dumps(root, indent=1, ensure_ascii=False) + "\n"
@@ -853,7 +853,7 @@ def planted_index_after_conversion(story: Story, text: str) -> int | None:
 
 def generate(out: Path) -> dict[str, Any]:
     out.mkdir(parents=True, exist_ok=True)
-    manifest: dict[str, Any] = {"generator": "fixtures/generate.py", "seed": 20261225, "runs": []}
+    manifest: dict[str, Any] = {"generator": "tests/fixtures/generate.py", "seed": 20261225, "runs": []}
     for story in build_all():
         text = WRITERS[story.fmt](story)
         path = out / f"{story.name}{EXT[story.fmt]}"
