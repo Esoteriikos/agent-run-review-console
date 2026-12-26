@@ -270,7 +270,7 @@ def retry_loop(t: Trace) -> Iterator[Hit]:
             continue
         loop = [s for s, _ in calls[first:n]]
         first = n
-        after = t.steps[loop[0].index + 1 :][:1] if loop else []
+        after = t.steps[loop[0].index + 1 : loop[0].index + 2] if loop else []
         failed = any(s.kind == "tool_result" and is_error_result(s) for s in after)
         if len(loop) >= 3 or (len(loop) == 2 and failed):
             yield Hit(
