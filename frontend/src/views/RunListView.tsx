@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { RunSummary } from "../api";
-import { api, HEURISTIC_LABELS } from "../api";
+import { api, ruleLabel } from "../api";
 import { fmtDuration, fmtTokens } from "../format";
 import { hrefFor, navigate } from "../routes";
 import Upload from "../components/Upload";
@@ -50,7 +50,7 @@ export default function RunListView() {
               <th className="num">duration</th>
               <th className="num">tokens</th>
               <th className="num">errors</th>
-              <th>first failure</th>
+              <th>likely failure</th>
             </tr>
           </thead>
           <tbody>
@@ -76,11 +76,11 @@ export default function RunListView() {
                 <td className="num mono">{fmtTokens(r.tokens_in + r.tokens_out)}</td>
                 <td className="num mono">{r.error_count || ""}</td>
                 <td>
-                  {r.earliest_failure ? (
-                    <a href={hrefFor({ view: "run", id: r.id, step: r.earliest_failure.step_index })}>
+                  {r.failure ? (
+                    <a href={hrefFor({ view: "run", id: r.id, step: r.failure.step_index })}>
                       <span className="badge finding">
-                        {HEURISTIC_LABELS[r.earliest_failure.heuristic] ?? r.earliest_failure.heuristic} at #
-                        {r.earliest_failure.step_index}
+                        {ruleLabel(r.failure)} at #
+                        {r.failure.step_index}
                       </span>
                     </a>
                   ) : (

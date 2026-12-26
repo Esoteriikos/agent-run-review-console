@@ -1,81 +1,29 @@
-"""Find the first bad step in a run with four plain heuristics.
+"""The baseline for the rules: four simple checks, the earliest hit wins.
 
-None of them calls a model. Each returns at most one finding: the first place
-it fires. ``find_failures`` runs all four and names the earliest.
+This is what the console used first. Each check returns at most one finding, the
+first place it fires.
 
-1. ``first_error``: the first step whose status is error or whose kind is
-   error.
-2. ``retry_loop``: the same tool called with identical arguments, with no
-   other tool call in between, three or more times, or twice when the first
-   result was an error. The finding points at the first call of the loop.
-3. ``ignored_result``: a tool result that is an error (by status or by its
-   text) followed by a model output that shares none of the result's
-   distinctive words and contains no acknowledgement word such as "error",
-   "failed" or "retry". The finding points at the ignored result.
+1. ``first_error``: the first step whose status or kind is error.
+2. ``retry_loop``: the same tool called with identical arguments, with no other
+   tool call in between, three or more times, or twice when the first result was
+   an error. Points at the first call of the loop.
+3. ``ignored_result``: a tool result that is an error, followed by a model output
+   that shares none of its distinctive words and acknowledges no problem. Points
+   at the result.
 4. ``task_drift``: two consecutive model outputs, each with at least five
-   distinctive words, that share no distinctive word with the task text,
-   after at least one model output that did. The finding points at the first
-   of the two.
-
-Distinctive words are lower-cased runs of four or more word characters (dots,
-slashes and dashes allowed, so paths and identifiers count) that are not in a
-small stop-word list.
+   distinctive words, that share none with the task, after at least one that did.
 """
 
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from .model import Run, Step, text_of
+from review_console.model import Run, Step, text_of
+from review_console.words import ACK_WORDS, distinctive_words, is_error_result
 
 HEURISTICS = ("first_error", "retry_loop", "ignored_result", "task_drift")
-
-WORD_RE = re.compile(r"[a-z_][a-z0-9_./-]{3,}")
-
-STOPWORDS = frozenset(
-    """
-    that this with from have will your into then than them they their there these those
-    what when where which while would could should about after before being because
-    does done each else every here just like make made more most much must need next
-    only other over same some such take them then they thus very want were what
-    also been both come each even file find first following give going good help
-    into just keep know last left less line list look many need note now once
-    please return right said same says seem self shall show since step still such sure
-    text thing think three through time true turn under until upon used user uses
-    using want well went were what whom whose will with within without work would
-    tool call result output input error okay sure let me the and for you are not can
-    """.split()
-)
-
-ACK_WORDS = (
-    "error",
-    "fail",
-    "retry",
-    "retrying",
-    "again",
-    "instead",
-    "could not",
-    "couldn't",
-    "cannot",
-    "can't",
-    "unable",
-    "not found",
-    "missing",
-    "fix",
-    "problem",
-    "issue",
-    "exception",
-    "denied",
-    "timeout",
-    "timed out",
-    "wrong",
-    "invalid",
-)
-
-ERROR_HINTS = ("error", "exception", "traceback", "failed", "not found", "denied", "timeout")
 
 
 @dataclass
@@ -88,18 +36,6 @@ class Finding:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
-
-
-def distinctive_words(value: Any) -> set[str]:
-    text = text_of(value).lower()
-    return {w.strip("./-") for w in WORD_RE.findall(text)} - STOPWORDS - {""}
-
-
-def _is_error_result(step: Step) -> bool:
-    if step.status == "error" or step.error:
-        return True
-    head = text_of(step.output)[:400].lower()
-    return any(h in head for h in ERROR_HINTS)
 
 
 def _signature(step: Step) -> str:
@@ -125,7 +61,7 @@ def retry_loop(run: Run) -> Finding | None:
             j += 1
         count = j - i + 1
         first_result = results_by_call.get(calls[i].index)
-        first_failed = first_result is not None and _is_error_result(first_result)
+        first_failed = first_result is not None and is_error_result(first_result)
         if count >= 3 or (count >= 2 and first_failed):
             idxs = [c.index for c in calls[i : j + 1]]
             why = "after an error result" if first_failed else "with identical arguments"
@@ -163,7 +99,7 @@ def _results_by_call(run: Run) -> dict[int, Step]:
 def ignored_result(run: Run) -> Finding | None:
     steps = run.steps
     for i, s in enumerate(steps):
-        if s.kind != "tool_result" or not _is_error_result(s):
+        if s.kind != "tool_result" or not is_error_result(s):
             continue
         nxt = None
         for t in steps[i + 1 :]:

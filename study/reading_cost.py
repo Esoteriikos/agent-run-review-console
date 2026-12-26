@@ -3,15 +3,15 @@
     uv run --project backend python study/reading_cost.py
 
 Three readers look for the known bad step of each sample run. Each stops once it
-has read the evidence: the bad step, plus the later step that makes it bad (the
-third call of a loop, the model output that ignores a result, the second
-off-task output).
+has read the evidence: the bad step and the steps that show it is bad (the model call
+behind a failed tool, the third call of a loop, the model output that ignores a
+result, the second off-task output).
 
 - top to bottom: reads the raw file from the start.
 - search, then read: visits every round that contains an error word, in file
   order. When no hit is in the bad step's round, it falls back to reading from
   the top. ``"error": null`` is not counted as a hit.
-- console: presses "jump to first failure", reads the reason and the evidence
+- console: presses "jump to likely failure", reads the reason and the evidence
   steps in the inspector.
 
 A round is a model call and the tool calls and results that follow it. Counts
@@ -33,8 +33,8 @@ FIXTURES = ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(ROOT / "backend"))
 
 from review_console import ingest  # noqa: E402
-from review_console.heuristics import find_failures  # noqa: E402
 from review_console.model import Run, Step  # noqa: E402
+from review_console.rules import find_failures  # noqa: E402
 
 SEARCH = re.compile(r"error|exception|traceback|fail|denied|not found|timeout", re.IGNORECASE)
 NULL_ERROR = re.compile(r'"error": null')
@@ -67,10 +67,8 @@ def round_offsets(run: Run, raw: str) -> list[tuple[int, int]]:
 
 
 def evidence(finding: dict[str, Any]) -> list[int]:
-    related = finding["related"] or []
-    if finding["heuristic"] == "retry_loop":
-        return related[:3]
-    return sorted({finding["step_index"], *related})
+    """The step to blame, the step that shows it, and at most two more calls of a loop."""
+    return sorted({finding["step_index"], finding["evidence_index"], *finding["related"][:2]})
 
 
 def shown_in_inspector(step: Step) -> int:
@@ -96,8 +94,8 @@ def measure(entry: dict[str, Any]) -> dict[str, Any]:
         return max((n for n, (_, o) in enumerate(rounds) if o <= offset), default=0)
 
     known = entry["planted"]
-    finding = find_failures(run)["earliest"]
-    if finding is None or finding["step_index"] != known["step_index"]:
+    finding = find_failures(run)["jump"]
+    if finding is None or known["step_index"] not in evidence(finding):
         raise RuntimeError(f"{run.name}: the console does not point at the known step")
     steps = evidence(finding)
 

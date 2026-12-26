@@ -17,7 +17,7 @@ export default function Upload({ onDone }: { onDone?: () => void }) {
     try {
       const res = await api.upload(file, format);
       onDone?.();
-      navigate({ view: "run", id: res.id, step: res.failures.earliest?.step_index ?? null });
+      navigate({ view: "run", id: res.id, step: res.failures.jump?.step_index ?? null });
     } catch (err) {
       setError((err as Error).message);
     } finally {
