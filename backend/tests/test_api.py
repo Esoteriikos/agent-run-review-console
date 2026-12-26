@@ -131,3 +131,19 @@ def test_cli_inspect_prints_failures(capsys):
     assert out["failures"]["earliest"]["heuristic"] == "first_error"
     rc = main(["inspect", str(RUNS / "manifest-does-not-exist.json")])
     assert rc == 1
+
+
+def test_upload_with_the_content_type_curl_sends(client):
+    # `curl --data-binary @file` labels the body as a form.
+    r = client.post(
+        "/api/runs",
+        content=(RUNS / "10-task-drift-langsmith.json").read_bytes(),
+        params={"name": "my-run"},
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert r.status_code == 201
+    assert r.json()["name"] == "my-run"
+
+
+def test_multipart_upload_without_a_file_is_a_client_error(client):
+    assert client.post("/api/runs", files={"other": (None, "text")}).status_code == 400
