@@ -1,0 +1,11 @@
+services:
+  console:
+    build: .
+    ports:
+      # Local only: the console has no login.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - console-data:/data
+
+volumes:
+  console-data:
