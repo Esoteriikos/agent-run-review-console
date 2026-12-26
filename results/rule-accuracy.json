@@ -1,0 +1,1084 @@
+{
+ "command": "uv run --project backend python study/rule_accuracy.py",
+ "sources": {
+  "trail": {
+   "repo": "patronus-ai/trail-benchmark",
+   "commit": "0ffbed9db859b4a66250dc783fa4dccf86869595"
+  },
+  "whowhen": {
+   "repo": "ag2ai/Agents_Failure_Attribution",
+   "commit": "1bcbbd96ba563400cededae6189833b8ea59dcae"
+  },
+  "agentrx": {
+   "repo": "microsoft/AgentRx",
+   "commit": "7a18c79708e7671be15124460f4f7296107c2a55"
+  }
+ },
+ "fixed_position": "model call 3, the best on dev",
+ "heldout": {
+  "methods": {
+   "rules": {
+    "runs": 161,
+    "named": 0.907,
+    "exact": 0.317,
+    "near": 0.534
+   },
+   "earliest hit": {
+    "runs": 161,
+    "named": 0.907,
+    "exact": 0.304,
+    "near": 0.516
+   },
+   "simple checks": {
+    "runs": 161,
+    "named": 0.516,
+    "exact": 0.006,
+    "near": 0.28
+   },
+   "error search": {
+    "runs": 161,
+    "named": 0.683,
+    "exact": 0.05,
+    "near": 0.348
+   },
+   "model call 1": {
+    "runs": 161,
+    "named": 1.0,
+    "exact": 0.062,
+    "near": 0.28
+   },
+   "model call 2": {
+    "runs": 161,
+    "named": 1.0,
+    "exact": 0.211,
+    "near": 0.484
+   },
+   "model call 3": {
+    "runs": 161,
+    "named": 1.0,
+    "exact": 0.205,
+    "near": 0.516
+   },
+   "model call 4": {
+    "runs": 161,
+    "named": 1.0,
+    "exact": 0.099,
+    "near": 0.398
+   },
+   "model call 5": {
+    "runs": 161,
+    "named": 1.0,
+    "exact": 0.093,
+    "near": 0.298
+   },
+   "model call 6": {
+    "runs": 161,
+    "named": 1.0,
+    "exact": 0.031,
+    "near": 0.242
+   }
+  },
+  "any_impact": {
+   "rules": {
+    "runs": 166,
+    "named": 0.91,
+    "exact": 0.247,
+    "near": 0.554
+   },
+   "simple checks": {
+    "runs": 166,
+    "named": 0.506,
+    "exact": 0.006,
+    "near": 0.289
+   },
+   "model call 1": {
+    "runs": 166,
+    "named": 1.0,
+    "exact": 0.06,
+    "near": 0.404
+   },
+   "model call 2": {
+    "runs": 166,
+    "named": 1.0,
+    "exact": 0.337,
+    "near": 0.548
+   },
+   "model call 3": {
+    "runs": 166,
+    "named": 1.0,
+    "exact": 0.145,
+    "near": 0.566
+   }
+  },
+  "difference": {
+   "rules minus fixed position": {
+    "exact_95": [
+     0.043,
+     0.186
+    ],
+    "near_95": [
+     -0.056,
+     0.093
+    ]
+   },
+   "rules minus simple checks": {
+    "exact_95": [
+     0.242,
+     0.385
+    ],
+    "near_95": [
+     0.174,
+     0.329
+    ]
+   }
+  },
+  "marked_step_in_first_three_suggestions": 0.404,
+  "by_dataset": {
+   "trail-gaia": {
+    "rules": {
+     "runs": 55,
+     "named": 0.982,
+     "exact": 0.473,
+     "near": 0.655
+    },
+    "fixed position": {
+     "runs": 55,
+     "named": 1.0,
+     "exact": 0.364,
+     "near": 0.582
+    },
+    "simple checks": {
+     "runs": 55,
+     "named": 0.509,
+     "exact": 0.0,
+     "near": 0.255
+    }
+   },
+   "trail-swe": {
+    "rules": {
+     "runs": 15,
+     "named": 0.867,
+     "exact": 0.067,
+     "near": 0.4
+    },
+    "fixed position": {
+     "runs": 15,
+     "named": 1.0,
+     "exact": 0.067,
+     "near": 0.6
+    },
+    "simple checks": {
+     "runs": 15,
+     "named": 0.733,
+     "exact": 0.0,
+     "near": 0.4
+    }
+   },
+   "whowhen-auto": {
+    "rules": {
+     "runs": 63,
+     "named": 0.905,
+     "exact": 0.333,
+     "near": 0.635
+    },
+    "fixed position": {
+     "runs": 63,
+     "named": 1.0,
+     "exact": 0.19,
+     "near": 0.619
+    },
+    "simple checks": {
+     "runs": 63,
+     "named": 0.651,
+     "exact": 0.016,
+     "near": 0.397
+    }
+   },
+   "whowhen-hand": {
+    "rules": {
+     "runs": 25,
+     "named": 0.88,
+     "exact": 0.12,
+     "near": 0.16
+    },
+    "fixed position": {
+     "runs": 25,
+     "named": 1.0,
+     "exact": 0.0,
+     "near": 0.12
+    },
+    "simple checks": {
+     "runs": 25,
+     "named": 0.12,
+     "exact": 0.0,
+     "near": 0.0
+    }
+   },
+   "agentrx-tau": {
+    "rules": {
+     "runs": 3,
+     "named": 0.0,
+     "exact": 0.0,
+     "near": 0.0
+    },
+    "fixed position": {
+     "runs": 3,
+     "named": 1.0,
+     "exact": 0.0,
+     "near": 0.0
+    },
+    "simple checks": {
+     "runs": 3,
+     "named": 0.0,
+     "exact": 0.0,
+     "near": 0.0
+    }
+   }
+  },
+  "by_length": {
+   "up to 8": {
+    "rules": {
+     "runs": 36,
+     "named": 0.889,
+     "exact": 0.583,
+     "near": 0.861
+    },
+    "fixed position": {
+     "runs": 36,
+     "named": 1.0,
+     "exact": 0.472,
+     "near": 0.806
+    },
+    "simple checks": {
+     "runs": 36,
+     "named": 0.222,
+     "exact": 0.0,
+     "near": 0.194
+    }
+   },
+   "9 to 20": {
+    "rules": {
+     "runs": 70,
+     "named": 0.914,
+     "exact": 0.3,
+     "near": 0.586
+    },
+    "fixed position": {
+     "runs": 70,
+     "named": 1.0,
+     "exact": 0.214,
+     "near": 0.586
+    },
+    "simple checks": {
+     "runs": 70,
+     "named": 0.586,
+     "exact": 0.014,
+     "near": 0.357
+    }
+   },
+   "over 20": {
+    "rules": {
+     "runs": 55,
+     "named": 0.909,
+     "exact": 0.164,
+     "near": 0.255
+    },
+    "fixed position": {
+     "runs": 55,
+     "named": 1.0,
+     "exact": 0.018,
+     "near": 0.236
+    },
+    "simple checks": {
+     "runs": 55,
+     "named": 0.618,
+     "exact": 0.0,
+     "near": 0.236
+    }
+   }
+  },
+  "each_rule": {
+   "failed_action": {
+    "runs": 77,
+    "right": 21,
+    "exact_lost_without_it": 0.031
+   },
+   "named_not_called": {
+    "runs": 27,
+    "right": 11,
+    "exact_lost_without_it": 0.0
+   },
+   "never_used_tools": {
+    "runs": 39,
+    "right": 24,
+    "exact_lost_without_it": 0.087
+   },
+   "undeclared_argument": {
+    "runs": 13,
+    "right": 4,
+    "exact_lost_without_it": 0.0
+   },
+   "invented_data": {
+    "runs": 43,
+    "right": 14,
+    "exact_lost_without_it": 0.0
+   },
+   "next_speaker_complains": {
+    "runs": 71,
+    "right": 17,
+    "exact_lost_without_it": -0.006
+   },
+   "empty_result": {
+    "runs": 9,
+    "right": 4,
+    "exact_lost_without_it": 0.006
+   },
+   "off_target_page": {
+    "runs": 20,
+    "right": 2,
+    "exact_lost_without_it": 0.013
+   },
+   "retry_loop": {
+    "runs": 15,
+    "right": 1,
+    "exact_lost_without_it": 0.0
+   },
+   "ignored_result": {
+    "runs": 14,
+    "right": 2,
+    "exact_lost_without_it": 0.0
+   },
+   "task_drift": {
+    "runs": 16,
+    "right": 0,
+    "exact_lost_without_it": 0.0
+   }
+  },
+  "reading_median_chars": {
+   "raw_top_to_bottom": 28602,
+   "raw_search_then_read": 30859,
+   "steps_in_order": 6339,
+   "suggestions_then_steps": 3914
+  }
+ },
+ "dev": {
+  "methods": {
+   "rules": {
+    "runs": 176,
+    "named": 0.926,
+    "exact": 0.392,
+    "near": 0.551
+   },
+   "earliest hit": {
+    "runs": 176,
+    "named": 0.926,
+    "exact": 0.369,
+    "near": 0.54
+   },
+   "simple checks": {
+    "runs": 176,
+    "named": 0.438,
+    "exact": 0.006,
+    "near": 0.193
+   },
+   "error search": {
+    "runs": 176,
+    "named": 0.642,
+    "exact": 0.091,
+    "near": 0.267
+   },
+   "model call 1": {
+    "runs": 176,
+    "named": 1.0,
+    "exact": 0.068,
+    "near": 0.21
+   },
+   "model call 2": {
+    "runs": 176,
+    "named": 1.0,
+    "exact": 0.136,
+    "near": 0.477
+   },
+   "model call 3": {
+    "runs": 176,
+    "named": 1.0,
+    "exact": 0.267,
+    "near": 0.5
+   },
+   "model call 4": {
+    "runs": 176,
+    "named": 1.0,
+    "exact": 0.091,
+    "near": 0.426
+   },
+   "model call 5": {
+    "runs": 176,
+    "named": 1.0,
+    "exact": 0.08,
+    "near": 0.295
+   },
+   "model call 6": {
+    "runs": 176,
+    "named": 1.0,
+    "exact": 0.068,
+    "near": 0.25
+   }
+  },
+  "any_impact": {
+   "rules": {
+    "runs": 182,
+    "named": 0.929,
+    "exact": 0.335,
+    "near": 0.582
+   },
+   "simple checks": {
+    "runs": 182,
+    "named": 0.423,
+    "exact": 0.0,
+    "near": 0.209
+   },
+   "model call 1": {
+    "runs": 182,
+    "named": 1.0,
+    "exact": 0.066,
+    "near": 0.297
+   },
+   "model call 2": {
+    "runs": 182,
+    "named": 1.0,
+    "exact": 0.225,
+    "near": 0.5
+   },
+   "model call 3": {
+    "runs": 182,
+    "named": 1.0,
+    "exact": 0.203,
+    "near": 0.527
+   }
+  },
+  "difference": {
+   "rules minus fixed position": {
+    "exact_95": [
+     0.045,
+     0.205
+    ],
+    "near_95": [
+     -0.028,
+     0.131
+    ]
+   },
+   "rules minus simple checks": {
+    "exact_95": [
+     0.312,
+     0.46
+    ],
+    "near_95": [
+     0.284,
+     0.432
+    ]
+   }
+  },
+  "marked_step_in_first_three_suggestions": 0.438,
+  "by_dataset": {
+   "trail-gaia": {
+    "rules": {
+     "runs": 49,
+     "named": 0.98,
+     "exact": 0.571,
+     "near": 0.735
+    },
+    "fixed position": {
+     "runs": 49,
+     "named": 1.0,
+     "exact": 0.571,
+     "near": 0.694
+    },
+    "simple checks": {
+     "runs": 49,
+     "named": 0.429,
+     "exact": 0.02,
+     "near": 0.245
+    }
+   },
+   "trail-swe": {
+    "rules": {
+     "runs": 14,
+     "named": 1.0,
+     "exact": 0.071,
+     "near": 0.357
+    },
+    "fixed position": {
+     "runs": 14,
+     "named": 1.0,
+     "exact": 0.357,
+     "near": 0.786
+    },
+    "simple checks": {
+     "runs": 14,
+     "named": 0.857,
+     "exact": 0.0,
+     "near": 0.143
+    }
+   },
+   "whowhen-auto": {
+    "rules": {
+     "runs": 63,
+     "named": 0.968,
+     "exact": 0.492,
+     "near": 0.683
+    },
+    "fixed position": {
+     "runs": 63,
+     "named": 1.0,
+     "exact": 0.159,
+     "near": 0.524
+    },
+    "simple checks": {
+     "runs": 63,
+     "named": 0.444,
+     "exact": 0.0,
+     "near": 0.27
+    }
+   },
+   "whowhen-hand": {
+    "rules": {
+     "runs": 33,
+     "named": 0.879,
+     "exact": 0.182,
+     "near": 0.242
+    },
+    "fixed position": {
+     "runs": 33,
+     "named": 1.0,
+     "exact": 0.061,
+     "near": 0.242
+    },
+    "simple checks": {
+     "runs": 33,
+     "named": 0.152,
+     "exact": 0.0,
+     "near": 0.0
+    }
+   },
+   "agentrx-tau": {
+    "rules": {
+     "runs": 17,
+     "named": 0.647,
+     "exact": 0.176,
+     "near": 0.294
+    },
+    "fixed position": {
+     "runs": 17,
+     "named": 1.0,
+     "exact": 0.118,
+     "near": 0.118
+    },
+    "simple checks": {
+     "runs": 17,
+     "named": 0.647,
+     "exact": 0.0,
+     "near": 0.176
+    }
+   }
+  },
+  "by_length": {
+   "up to 8": {
+    "rules": {
+     "runs": 44,
+     "named": 0.909,
+     "exact": 0.636,
+     "near": 0.773
+    },
+    "fixed position": {
+     "runs": 44,
+     "named": 1.0,
+     "exact": 0.432,
+     "near": 0.773
+    },
+    "simple checks": {
+     "runs": 44,
+     "named": 0.068,
+     "exact": 0.0,
+     "near": 0.045
+    }
+   },
+   "9 to 20": {
+    "rules": {
+     "runs": 67,
+     "named": 0.955,
+     "exact": 0.433,
+     "near": 0.612
+    },
+    "fixed position": {
+     "runs": 67,
+     "named": 1.0,
+     "exact": 0.284,
+     "near": 0.552
+    },
+    "simple checks": {
+     "runs": 67,
+     "named": 0.537,
+     "exact": 0.0,
+     "near": 0.328
+    }
+   },
+   "over 20": {
+    "rules": {
+     "runs": 65,
+     "named": 0.908,
+     "exact": 0.185,
+     "near": 0.338
+    },
+    "fixed position": {
+     "runs": 65,
+     "named": 1.0,
+     "exact": 0.138,
+     "near": 0.262
+    },
+    "simple checks": {
+     "runs": 65,
+     "named": 0.585,
+     "exact": 0.015,
+     "near": 0.154
+    }
+   }
+  },
+  "each_rule": {
+   "failed_action": {
+    "runs": 69,
+    "right": 26,
+    "exact_lost_without_it": 0.011
+   },
+   "named_not_called": {
+    "runs": 22,
+    "right": 8,
+    "exact_lost_without_it": -0.006
+   },
+   "never_used_tools": {
+    "runs": 40,
+    "right": 27,
+    "exact_lost_without_it": 0.091
+   },
+   "undeclared_argument": {
+    "runs": 8,
+    "right": 2,
+    "exact_lost_without_it": 0.0
+   },
+   "invented_data": {
+    "runs": 34,
+    "right": 17,
+    "exact_lost_without_it": 0.017
+   },
+   "next_speaker_complains": {
+    "runs": 80,
+    "right": 26,
+    "exact_lost_without_it": 0.023
+   },
+   "empty_result": {
+    "runs": 13,
+    "right": 5,
+    "exact_lost_without_it": -0.006
+   },
+   "off_target_page": {
+    "runs": 28,
+    "right": 6,
+    "exact_lost_without_it": 0.034
+   },
+   "retry_loop": {
+    "runs": 6,
+    "right": 0,
+    "exact_lost_without_it": 0.0
+   },
+   "ignored_result": {
+    "runs": 10,
+    "right": 0,
+    "exact_lost_without_it": 0.0
+   },
+   "task_drift": {
+    "runs": 17,
+    "right": 0,
+    "exact_lost_without_it": 0.0
+   }
+  },
+  "reading_median_chars": {
+   "raw_top_to_bottom": 17622,
+   "raw_search_then_read": 24716,
+   "steps_in_order": 5842,
+   "suggestions_then_steps": 3762
+  }
+ },
+ "passing_runs": {
+  "runs": 73,
+  "rules_with_a_finding": 31,
+  "rules_with_a_finding_of_weight_0.2_or_more": 21,
+  "simple_checks_with_a_finding": 26,
+  "by_rule": {
+   "next_speaker_complains": 11,
+   "task_drift": 16,
+   "failed_action": 15
+  }
+ },
+ "rows": [
+  {"dataset": "trail-gaia", "id": "0035f455b3ff2295167a844f04d85d34", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 56225, "raw_search_then_read": 142596, "steps_in_order": 3717, "suggestions_then_steps": 716}},
+  {"dataset": "trail-gaia", "id": "0140b3f657eddf76ca82f72c49ac8e58", "split": "heldout", "steps": 56, "first": [15], "first_any": [15], "hits": {"failed_action": [15, 17], "named_not_called": [51, 51], "undeclared_argument": [15, 16], "next_speaker_complains": [18, 19], "retry_loop": [26, 24], "ignored_result": [15, 14], "task_drift": [34, 34]}, "simple": 14, "search": 14, "reading": {"raw_top_to_bottom": 408309, "raw_search_then_read": 367531, "steps_in_order": 22121, "suggestions_then_steps": 48}},
+  {"dataset": "trail-gaia", "id": "01c5727165fc43899b3b594b9bef5f19", "split": "heldout", "steps": 50, "first": [29], "first_any": [1], "hits": {"failed_action": [29, 31], "named_not_called": [45, 45], "undeclared_argument": [29, 30], "retry_loop": [32, 30], "ignored_result": [29, 28], "task_drift": [8, 8]}, "simple": 8, "search": 28, "reading": {"raw_top_to_bottom": 942968, "raw_search_then_read": 823195, "steps_in_order": 58270, "suggestions_then_steps": 37}},
+  {"dataset": "trail-gaia", "id": "0242ca2533fac5b8b604a9060b3e15d6", "split": "dev", "steps": 11, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 52385, "raw_search_then_read": 231076, "steps_in_order": 3404, "suggestions_then_steps": 1025}},
+  {"dataset": "trail-gaia", "id": "041b7f9c8c76c2ca1a8e67c6769267c3", "split": "dev", "steps": 11, "first": [4], "first_any": [4], "hits": {"failed_action": [4, 5], "named_not_called": [2, 2], "never_used_tools": [2, 2], "next_speaker_complains": [1, 2]}, "simple": 5, "search": 0, "reading": {"raw_top_to_bottom": 93284, "raw_search_then_read": 270582, "steps_in_order": 4424, "suggestions_then_steps": 2677}},
+  {"dataset": "trail-gaia", "id": "08be1639c58e086cf0bb8c269039973d", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 94905, "raw_search_then_read": 71641, "steps_in_order": 4547, "suggestions_then_steps": 1138}},
+  {"dataset": "trail-gaia", "id": "0adc4f3b99d9564d32811e913cc9d248", "split": "heldout", "steps": 7, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "0ebe673d64647ec44c370638b82d3c78", "split": "heldout", "steps": 7, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "1427b326e21963a1228647ad8dff2bf4", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 85376, "raw_search_then_read": 62999, "steps_in_order": 2906, "suggestions_then_steps": 937}},
+  {"dataset": "trail-gaia", "id": "14be0e98b825d2da5665e2e10f6cc927", "split": "heldout", "steps": 81, "first": [12], "first_any": [12], "hits": {"failed_action": [12, 14], "named_not_called": [76, 76], "undeclared_argument": [12, 13], "retry_loop": [26, 24], "ignored_result": [15, 14]}, "simple": 14, "search": 14, "reading": {"raw_top_to_bottom": 325551, "raw_search_then_read": 287470, "steps_in_order": 20663, "suggestions_then_steps": 37}},
+  {"dataset": "trail-gaia", "id": "18efa24e637b9423f34180d1f2041d3e", "split": "dev", "steps": 9, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 3], "never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": 3, "search": 2, "reading": {"raw_top_to_bottom": 59391, "raw_search_then_read": 207467, "steps_in_order": 5285, "suggestions_then_steps": 2384}},
+  {"dataset": "trail-gaia", "id": "1dd91d388cb4889e6c1f5ea5ca06bce6", "split": "heldout", "steps": 11, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 52552, "raw_search_then_read": 242273, "steps_in_order": 3768, "suggestions_then_steps": 1490}},
+  {"dataset": "trail-gaia", "id": "21f0c6c8d76ac61f4388f36ddffe1c38", "split": "heldout", "steps": 27, "first": [1], "first_any": [1], "hits": {"named_not_called": [22, 22], "retry_loop": [8, 6]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 72160, "raw_search_then_read": 49602, "steps_in_order": 2255, "suggestions_then_steps": 2966}},
+  {"dataset": "trail-gaia", "id": "2209204b631e26f4cee4dc3dd995608c", "split": "dev", "steps": 9, "first": [1], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 54776, "raw_search_then_read": 31829, "steps_in_order": 2895, "suggestions_then_steps": 4363}},
+  {"dataset": "trail-gaia", "id": "25c8275651013fe8398ef0f735eb0912", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 96724, "raw_search_then_read": 71376, "steps_in_order": 4568, "suggestions_then_steps": 1733}},
+  {"dataset": "trail-gaia", "id": "2713fa0aa73f0c5a8b480f026c21a547", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 55094, "raw_search_then_read": 142252, "steps_in_order": 4432, "suggestions_then_steps": 1200}},
+  {"dataset": "trail-gaia", "id": "27a6c5ebc3311542156fdde857a0035f", "split": "dev", "steps": 7, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "2c77a8feec544cc61a00a387ad792a13", "split": "heldout", "steps": 17, "first": [12], "first_any": [12], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 329741, "raw_search_then_read": 732871, "steps_in_order": 11988, "suggestions_then_steps": 11988}},
+  {"dataset": "trail-gaia", "id": "2cb6924caac94b32d2bf4b40bdf4ab51", "split": "heldout", "steps": 42, "first": [6, 7], "first_any": [6, 7], "hits": {"failed_action": [24, 26], "named_not_called": [37, 37], "undeclared_argument": [24, 25], "next_speaker_complains": [34, 35], "retry_loop": [27, 25], "task_drift": [11, 11]}, "simple": 11, "search": 17, "reading": {"raw_top_to_bottom": 195615, "raw_search_then_read": 1446397, "steps_in_order": 6423, "suggestions_then_steps": 9183}},
+  {"dataset": "trail-gaia", "id": "3205fa0cb2135fe671bf7cd0e5a26151", "split": "heldout", "steps": 32, "first": [25], "first_any": [25], "hits": {"failed_action": [2, 4], "named_not_called": [5, 5], "invented_data": [2, 2], "next_speaker_complains": [7, 9]}, "simple": 4, "search": 0, "reading": {"raw_top_to_bottom": 925166, "raw_search_then_read": 2083474, "steps_in_order": 42907, "suggestions_then_steps": 42907}},
+  {"dataset": "trail-gaia", "id": "3215fc75e81bdb73706a4fb37b66427f", "split": "dev", "steps": 15, "first": [], "first_any": [8], "hits": {"named_not_called": [10, 10], "invented_data": [0, 0]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "331aece579d942bb4c345a86c86efb83", "split": "heldout", "steps": 12, "first": [], "first_any": [1], "hits": {"named_not_called": [7, 7], "never_used_tools": [2, 2], "invented_data": [0, 0], "next_speaker_complains": [4, 5]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "33cedc57294f33839f1acc3ee5182788", "split": "heldout", "steps": 45, "first": [8], "first_any": [8], "hits": {"failed_action": [8, 10], "ignored_result": [14, 13], "task_drift": [22, 22]}, "simple": 10, "search": 10, "reading": {"raw_top_to_bottom": 269883, "raw_search_then_read": 227459, "steps_in_order": 11138, "suggestions_then_steps": 332}},
+  {"dataset": "trail-gaia", "id": "3637c5845140adbf29c565923c20e94d", "split": "dev", "steps": 9, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 57890, "raw_search_then_read": 203311, "steps_in_order": 5896, "suggestions_then_steps": 2599}},
+  {"dataset": "trail-gaia", "id": "387546b0d3e81503bd8d392c6f1b6b25", "split": "dev", "steps": 35, "first": [9, 10], "first_any": [4], "hits": {"named_not_called": [30, 30], "next_speaker_complains": [25, 28]}, "simple": null, "search": 28, "reading": {"raw_top_to_bottom": 282527, "raw_search_then_read": 1312225, "steps_in_order": 14178, "suggestions_then_steps": 16519}},
+  {"dataset": "trail-gaia", "id": "396b6aa1ab86eb2e20d27582eb5eebd9", "split": "dev", "steps": 76, "first": [33], "first_any": [33], "hits": {"failed_action": [33, 35], "named_not_called": [71, 71], "undeclared_argument": [33, 34], "retry_loop": [44, 42], "ignored_result": [36, 35]}, "simple": 35, "search": 10, "reading": {"raw_top_to_bottom": 1032347, "raw_search_then_read": 993619, "steps_in_order": 69584, "suggestions_then_steps": 37}},
+  {"dataset": "trail-gaia", "id": "3acaa3150977e199eddb95c64f2ada2e", "split": "heldout", "steps": 26, "first": [5], "first_any": [5], "hits": {"failed_action": [5, 7], "invented_data": [21, 21], "next_speaker_complains": [19, 21]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 205873, "raw_search_then_read": 167648, "steps_in_order": 8763, "suggestions_then_steps": 172}},
+  {"dataset": "trail-gaia", "id": "3f05ba33cd4ae18ccba6db9a5749c16f", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 57883, "raw_search_then_read": 147281, "steps_in_order": 3358, "suggestions_then_steps": 1017}},
+  {"dataset": "trail-gaia", "id": "41b597524173272503073a0799ac523c", "split": "heldout", "steps": 7, "first": [1], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 55177, "raw_search_then_read": 33409, "steps_in_order": 3327, "suggestions_then_steps": 3664}},
+  {"dataset": "trail-gaia", "id": "41bbc898aa7de0f31d2382ff57700a76", "split": "dev", "steps": 15, "first": [2], "first_any": [2], "hits": {"failed_action": [5, 7], "invented_data": [10, 10], "next_speaker_complains": [5, 8]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 110257, "raw_search_then_read": 84849, "steps_in_order": 3585, "suggestions_then_steps": 4526}},
+  {"dataset": "trail-gaia", "id": "4514626d62ed350ee7878c03f51bbe68", "split": "heldout", "steps": 9, "first": [1], "first_any": [1], "hits": {"never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 59485, "raw_search_then_read": 36757, "steps_in_order": 3908, "suggestions_then_steps": 5362}},
+  {"dataset": "trail-gaia", "id": "4a8d094e92433f1ba1da21f602c417d9", "split": "dev", "steps": 9, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 53966, "raw_search_then_read": 186414, "steps_in_order": 3959, "suggestions_then_steps": 1233}},
+  {"dataset": "trail-gaia", "id": "4ae16319f0de44a7d1e84595b41ae08d", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 51970, "raw_search_then_read": 131439, "steps_in_order": 3127, "suggestions_then_steps": 481}},
+  {"dataset": "trail-gaia", "id": "4c79c8ba0cf1e8fcb1c408d53016c560", "split": "heldout", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 55114, "raw_search_then_read": 139313, "steps_in_order": 3745, "suggestions_then_steps": 1023}},
+  {"dataset": "trail-gaia", "id": "512475a321c616e45337da3575f6a185", "split": "dev", "steps": 18, "first": [5], "first_any": [5], "hits": {"failed_action": [2, 4], "next_speaker_complains": [8, 11]}, "simple": 4, "search": 0, "reading": {"raw_top_to_bottom": 177027, "raw_search_then_read": 147320, "steps_in_order": 5423, "suggestions_then_steps": 5628}},
+  {"dataset": "trail-gaia", "id": "53dba4241b22d5039c9c119871c7c8b4", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 55386, "raw_search_then_read": 141881, "steps_in_order": 3933, "suggestions_then_steps": 714}},
+  {"dataset": "trail-gaia", "id": "59365b27641e501d105b0e8f5e7c5af7", "split": "heldout", "steps": 66, "first": [24], "first_any": [24], "hits": {"failed_action": [16, 18], "undeclared_argument": [16, 17], "retry_loop": [24, 22], "ignored_result": [19, 18]}, "simple": 18, "search": 10, "reading": {"raw_top_to_bottom": 806393, "raw_search_then_read": 765444, "steps_in_order": 38702, "suggestions_then_steps": 74}},
+  {"dataset": "trail-gaia", "id": "5a6c51d59f870513c68745e2e0f9269f", "split": "dev", "steps": 43, "first": [12], "first_any": [12], "hits": {"failed_action": [12, 14], "named_not_called": [38, 38], "next_speaker_complains": [30, 32]}, "simple": 14, "search": 14, "reading": {"raw_top_to_bottom": 368551, "raw_search_then_read": 324545, "steps_in_order": 24466, "suggestions_then_steps": 157}},
+  {"dataset": "trail-gaia", "id": "5b5a35053775cbf29701c171e6675853", "split": "dev", "steps": 16, "first": [9], "first_any": [1], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 193124, "raw_search_then_read": 502962, "steps_in_order": 10848, "suggestions_then_steps": 10848}},
+  {"dataset": "trail-gaia", "id": "5bbd1534b199c57861f55b58be9949a0", "split": "heldout", "steps": 63, "first": [15, 16], "first_any": [8], "hits": {"failed_action": [26, 28], "named_not_called": [58, 58], "undeclared_argument": [26, 27], "retry_loop": [29, 27], "ignored_result": [26, 25], "task_drift": [48, 48]}, "simple": 25, "search": 7, "reading": {"raw_top_to_bottom": 391825, "raw_search_then_read": 2678978, "steps_in_order": 17484, "suggestions_then_steps": 18063}},
+  {"dataset": "trail-gaia", "id": "5dc4cf8d5175f2782f46265456998d39", "split": "dev", "steps": 13, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "next_speaker_complains": [2, 4]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 54124, "raw_search_then_read": 305672, "steps_in_order": 4056, "suggestions_then_steps": 1132}},
+  {"dataset": "trail-gaia", "id": "5e5dc94e090341c564d582f551a0cddb", "split": "dev", "steps": 7, "first": [1], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 49552, "raw_search_then_read": 27298, "steps_in_order": 1869, "suggestions_then_steps": 2145}},
+  {"dataset": "trail-gaia", "id": "5ec1cd43eb8ae4094e93a4892ff0f06f", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2], "next_speaker_complains": [1, 2]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 53250, "raw_search_then_read": 134735, "steps_in_order": 3318, "suggestions_then_steps": 685}},
+  {"dataset": "trail-gaia", "id": "5f3a0a7fc572f49630c069e4e5a64ae3", "split": "heldout", "steps": 57, "first": [16, 17], "first_any": [1], "hits": {"failed_action": [15, 17], "undeclared_argument": [15, 16], "retry_loop": [20, 16], "ignored_result": [15, 14]}, "simple": 14, "search": 14, "reading": {"raw_top_to_bottom": 397233, "raw_search_then_read": 2379100, "steps_in_order": 19834, "suggestions_then_steps": 19871}},
+  {"dataset": "trail-gaia", "id": "62df2a06b647ca730391602dbf62f843", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [0, 0]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 96282, "raw_search_then_read": 73903, "steps_in_order": 5786, "suggestions_then_steps": 2025}},
+  {"dataset": "trail-gaia", "id": "63ac9e03bf750e58eecbc5b148d8d215", "split": "heldout", "steps": 9, "first": [1], "first_any": [1], "hits": {"never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 68062, "raw_search_then_read": 42494, "steps_in_order": 5210, "suggestions_then_steps": 10262}},
+  {"dataset": "trail-gaia", "id": "672d36d8ecc4816738433c75136eb99d", "split": "dev", "steps": 18, "first": [8], "first_any": [8], "hits": {"failed_action": [8, 10], "named_not_called": [2, 2], "next_speaker_complains": [12, 13]}, "simple": 10, "search": 10, "reading": {"raw_top_to_bottom": 247576, "raw_search_then_read": 225465, "steps_in_order": 8783, "suggestions_then_steps": 2155}},
+  {"dataset": "trail-gaia", "id": "6cc6dc35a28bbed6cfd873756094bc16", "split": "heldout", "steps": 131, "first": [72, 74], "first_any": [72, 74], "hits": {"failed_action": [5, 7], "named_not_called": [126, 126], "undeclared_argument": [78, 79], "invented_data": [126, 126], "next_speaker_complains": [48, 49], "retry_loop": [26, 24], "ignored_result": [78, 77], "task_drift": [71, 71]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 2471931, "raw_search_then_read": 6735485, "steps_in_order": 62141, "suggestions_then_steps": 62528}},
+  {"dataset": "trail-gaia", "id": "6d5b91f06e5a7377d4798be65fe46e97", "split": "heldout", "steps": 9, "first": [2], "first_any": [1], "hits": {"failed_action": [2, 3], "never_used_tools": [4, 4]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 74618, "raw_search_then_read": 253749, "steps_in_order": 5671, "suggestions_then_steps": 3109}},
+  {"dataset": "trail-gaia", "id": "6e64c2e543327a7c2f2ce3d26ced94d1", "split": "heldout", "steps": 9, "first": [4], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 155156, "raw_search_then_read": 129393, "steps_in_order": 8721, "suggestions_then_steps": 8721}},
+  {"dataset": "trail-gaia", "id": "6f0ede30602ae3fe2ced3f9fabb008a6", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 93910, "raw_search_then_read": 69863, "steps_in_order": 4055, "suggestions_then_steps": 1021}},
+  {"dataset": "trail-gaia", "id": "72877db591837666d500b459fb3cf29d", "split": "dev", "steps": 7, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "75121379e11c550f3ca58e17c972266b", "split": "heldout", "steps": 7, "first": [1], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 63969, "raw_search_then_read": 35185, "steps_in_order": 3507, "suggestions_then_steps": 5524}},
+  {"dataset": "trail-gaia", "id": "772605f0794b0fa96bc942a8a7736571", "split": "heldout", "steps": 26, "first": [11], "first_any": [1], "hits": {"failed_action": [11, 13]}, "simple": 13, "search": 13, "reading": {"raw_top_to_bottom": 337393, "raw_search_then_read": 299376, "steps_in_order": 15527, "suggestions_then_steps": 138}},
+  {"dataset": "trail-gaia", "id": "7bf0addde339e4cac9dd3b772232a7e0", "split": "dev", "steps": 12, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 4], "named_not_called": [5, 5], "invented_data": [2, 2], "next_speaker_complains": [2, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 129755, "raw_search_then_read": 87987, "steps_in_order": 6707, "suggestions_then_steps": 3405}},
+  {"dataset": "trail-gaia", "id": "7c98d39b2699d41fa913f8fbe60c04ed", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 54062, "raw_search_then_read": 136042, "steps_in_order": 3104, "suggestions_then_steps": 272}},
+  {"dataset": "trail-gaia", "id": "7ee8e8df6e8cd101d9af8a4a4f6ceedb", "split": "heldout", "steps": 11, "first": [4], "first_any": [4], "hits": {"failed_action": [2, 3], "never_used_tools": [2, 2], "invented_data": [0, 0]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 161167, "raw_search_then_read": 558732, "steps_in_order": 21486, "suggestions_then_steps": 21486}},
+  {"dataset": "trail-gaia", "id": "85c14ced5177cdad83f1f1f898a1c6c7", "split": "heldout", "steps": 13, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 52712, "raw_search_then_read": 296712, "steps_in_order": 4279, "suggestions_then_steps": 1464}},
+  {"dataset": "trail-gaia", "id": "860f9d45f2e50bfecb190bb26eff1f32", "split": "heldout", "steps": 170, "first": [81], "first_any": [81], "hits": {"failed_action": [8, 10], "undeclared_argument": [43, 44], "invented_data": [140, 140], "next_speaker_complains": [140, 143], "retry_loop": [46, 44], "ignored_result": [46, 45], "task_drift": [11, 11]}, "simple": 10, "search": 10, "reading": {"raw_top_to_bottom": 4088926, "raw_search_then_read": 4018704, "steps_in_order": 143678, "suggestions_then_steps": 144489}},
+  {"dataset": "trail-gaia", "id": "876eb108c8650d4ada63a8d39aa1e96c", "split": "dev", "steps": 12, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 3], "named_not_called": [7, 7], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 58094, "raw_search_then_read": 295323, "steps_in_order": 4425, "suggestions_then_steps": 2184}},
+  {"dataset": "trail-gaia", "id": "88c63c780aba1f23c3c5345aa340d7e2", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 60056, "raw_search_then_read": 156933, "steps_in_order": 6381, "suggestions_then_steps": 2377}},
+  {"dataset": "trail-gaia", "id": "88e4ce6a659df42a4146331fff36417c", "split": "dev", "steps": 13, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 51534, "raw_search_then_read": 274680, "steps_in_order": 3151, "suggestions_then_steps": 712}},
+  {"dataset": "trail-gaia", "id": "911e853f02d03e976dbf0c16f653ab57", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 87057, "raw_search_then_read": 64819, "steps_in_order": 3485, "suggestions_then_steps": 1141}},
+  {"dataset": "trail-gaia", "id": "915d2c66879657f694f88e0ed6f02cf5", "split": "heldout", "steps": 157, "first": [32], "first_any": [32], "hits": {"failed_action": [23, 25], "undeclared_argument": [23, 24], "next_speaker_complains": [73, 76], "retry_loop": [29, 27], "ignored_result": [26, 25], "task_drift": [34, 34]}, "simple": 25, "search": 7, "reading": {"raw_top_to_bottom": 1004879, "raw_search_then_read": 966556, "steps_in_order": 35262, "suggestions_then_steps": 35424}},
+  {"dataset": "trail-gaia", "id": "96be1bf61f2915e52ec59173b9bd9828", "split": "heldout", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 53404, "raw_search_then_read": 133965, "steps_in_order": 3793, "suggestions_then_steps": 1503}},
+  {"dataset": "trail-gaia", "id": "99f6b447779ba86b3cff2caede832d59", "split": "dev", "steps": 7, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2], "invented_data": [0, 0]}, "simple": null, "search": 0, "reading": null},
+  {"dataset": "trail-gaia", "id": "9cd6dc7c0af658a87f603b488950f409", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 61204, "raw_search_then_read": 158130, "steps_in_order": 5636, "suggestions_then_steps": 1855}},
+  {"dataset": "trail-gaia", "id": "9e67afe0ff4eca1558073c2e5cfbf876", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "next_speaker_complains": [1, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 51696, "raw_search_then_read": 130423, "steps_in_order": 3399, "suggestions_then_steps": 996}},
+  {"dataset": "trail-gaia", "id": "9ec7d4a8ab8c74ab56361ef29d1b1660", "split": "heldout", "steps": 7, "first": [2], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 100357, "raw_search_then_read": 76840, "steps_in_order": 5905, "suggestions_then_steps": 1698}},
+  {"dataset": "trail-gaia", "id": "a041b8d88e3fedcc7d387da328f8a3b4", "split": "heldout", "steps": 11, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 59447, "raw_search_then_read": 260652, "steps_in_order": 4830, "suggestions_then_steps": 1203}},
+  {"dataset": "trail-gaia", "id": "a32806e19bac45a34d3712ccc433ec9d", "split": "heldout", "steps": 35, "first": [30], "first_any": [11], "hits": {"failed_action": [8, 10], "next_speaker_complains": [25, 28]}, "simple": 10, "search": 7, "reading": {"raw_top_to_bottom": 954651, "raw_search_then_read": 919444, "steps_in_order": 49216, "suggestions_then_steps": 49216}},
+  {"dataset": "trail-gaia", "id": "a4af6c6d200e6d19d7f24e1d1d688188", "split": "dev", "steps": 9, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [4, 4]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 52252, "raw_search_then_read": 181912, "steps_in_order": 3304, "suggestions_then_steps": 1357}},
+  {"dataset": "trail-gaia", "id": "a5c2947f441d65edf60131463fb79999", "split": "dev", "steps": 59, "first": [42, 43], "first_any": [24], "hits": {"failed_action": [21, 23], "undeclared_argument": [21, 22], "retry_loop": [24, 22], "ignored_result": [33, 32]}, "simple": 22, "search": 17, "reading": {"raw_top_to_bottom": 1728346, "raw_search_then_read": 4434024, "steps_in_order": 51281, "suggestions_then_steps": 51281}},
+  {"dataset": "trail-gaia", "id": "a7017f40866dd77c6c0c0e98bad17f69", "split": "heldout", "steps": 9, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 59332, "raw_search_then_read": 206909, "steps_in_order": 5416, "suggestions_then_steps": 1692}},
+  {"dataset": "trail-gaia", "id": "a96c6811716c0473b86a23321db79c34", "split": "heldout", "steps": 10, "first": [5], "first_any": [1], "hits": {"failed_action": [2, 4], "invented_data": [5, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 160896, "raw_search_then_read": 137293, "steps_in_order": 7689, "suggestions_then_steps": 3290}},
+  {"dataset": "trail-gaia", "id": "a99faf782e8ad4d5f1ccdfcb7e143b9a", "split": "dev", "steps": 84, "first": [12], "first_any": [12], "hits": {"failed_action": [12, 14], "named_not_called": [79, 79], "undeclared_argument": [12, 13], "retry_loop": [15, 13], "ignored_result": [26, 25], "task_drift": [34, 34]}, "simple": 13, "search": 10, "reading": {"raw_top_to_bottom": 343819, "raw_search_then_read": 303835, "steps_in_order": 22752, "suggestions_then_steps": 46}},
+  {"dataset": "trail-gaia", "id": "aa76e85e274bb7187a186c5ed9c90b43", "split": "dev", "steps": 9, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": 0, "reading": null},
+  {"dataset": "trail-gaia", "id": "ae345023ab5e1c09d49c2b2c6e311877", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 91985, "raw_search_then_read": 68328, "steps_in_order": 4172, "suggestions_then_steps": 1397}},
+  {"dataset": "trail-gaia", "id": "b159cbc7eb989d874a0337cbee8a373c", "split": "heldout", "steps": 26, "first": [5], "first_any": [5], "hits": {"failed_action": [2, 4], "named_not_called": [21, 21], "invented_data": [1, 1], "next_speaker_complains": [8, 11], "retry_loop": [16, 9]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 159059, "raw_search_then_read": 137334, "steps_in_order": 4107, "suggestions_then_steps": 5757}},
+  {"dataset": "trail-gaia", "id": "b1f9b9baefa4c69d1d848e35c130e29d", "split": "heldout", "steps": 58, "first": [12, 13], "first_any": [8], "hits": {"failed_action": [5, 7], "undeclared_argument": [30, 31], "next_speaker_complains": [48, 49], "retry_loop": [38, 36], "ignored_result": [30, 29]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 330249, "raw_search_then_read": 2753271, "steps_in_order": 12625, "suggestions_then_steps": 14796}},
+  {"dataset": "trail-gaia", "id": "b241cb7deedf9646f01fa15095ed96d2", "split": "dev", "steps": 187, "first": [31], "first_any": [31], "hits": {"failed_action": [119, 121], "undeclared_argument": [119, 120], "invented_data": [70, 70], "next_speaker_complains": [68, 70], "ignored_result": [15, 14], "task_drift": [20, 20]}, "simple": 14, "search": 11, "reading": {"raw_top_to_bottom": 859862, "raw_search_then_read": 821922, "steps_in_order": 43969, "suggestions_then_steps": 48675}},
+  {"dataset": "trail-gaia", "id": "b5576ffca7ad7cce0fc34b5aad7fc543", "split": "dev", "steps": 32, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 4], "invented_data": [2, 2], "next_speaker_complains": [5, 8], "ignored_result": [5, 4]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 107187, "raw_search_then_read": 83559, "steps_in_order": 4837, "suggestions_then_steps": 1685}},
+  {"dataset": "trail-gaia", "id": "b69bcf49516121f03e5809cbd776c21f", "split": "dev", "steps": 91, "first": [76], "first_any": [76], "hits": {"failed_action": [34, 36], "next_speaker_complains": [47, 48], "retry_loop": [37, 35], "ignored_result": [40, 39], "task_drift": [59, 59]}, "simple": 36, "search": 36, "reading": {"raw_top_to_bottom": 3307853, "raw_search_then_read": 3047444, "steps_in_order": 134186, "suggestions_then_steps": 134186}},
+  {"dataset": "trail-gaia", "id": "b7f8fcd484777f9d330f24a2ff30dd25", "split": "heldout", "steps": 7, "first": [], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "b810534e7915119254ea6977a72493ae", "split": "heldout", "steps": 9, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 58435, "raw_search_then_read": 207194, "steps_in_order": 6502, "suggestions_then_steps": 2227}},
+  {"dataset": "trail-gaia", "id": "b93b2145c5e2022c56bc2a50d5e94d8a", "split": "heldout", "steps": 32, "first": [11], "first_any": [11], "hits": {"failed_action": [25, 26], "next_speaker_complains": [27, 31]}, "simple": 26, "search": 26, "reading": {"raw_top_to_bottom": 348244, "raw_search_then_read": 306455, "steps_in_order": 17373, "suggestions_then_steps": 19246}},
+  {"dataset": "trail-gaia", "id": "bc9c8f8dc13a51d0cd6762bd325ab17e", "split": "dev", "steps": 42, "first": [13, 14], "first_any": [13, 14], "hits": {"failed_action": [21, 23]}, "simple": 23, "search": 23, "reading": {"raw_top_to_bottom": 355948, "raw_search_then_read": 1908628, "steps_in_order": 24302, "suggestions_then_steps": 24465}},
+  {"dataset": "trail-gaia", "id": "bcaad76af172d10d2c7e4c257bf20d27", "split": "heldout", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 55191, "raw_search_then_read": 141215, "steps_in_order": 4882, "suggestions_then_steps": 2318}},
+  {"dataset": "trail-gaia", "id": "c60ad8608dd94271a6c6805eedfa26a8", "split": "heldout", "steps": 72, "first": [12], "first_any": [12], "hits": {"failed_action": [12, 14], "named_not_called": [67, 67], "undeclared_argument": [12, 13], "invented_data": [0, 0], "retry_loop": [15, 13], "ignored_result": [18, 17]}, "simple": 13, "search": 0, "reading": {"raw_top_to_bottom": 337868, "raw_search_then_read": 299016, "steps_in_order": 22406, "suggestions_then_steps": 2302}},
+  {"dataset": "trail-gaia", "id": "cac8b6b2d84841d9a5177e399f0595b4", "split": "dev", "steps": 28, "first": [4], "first_any": [4], "hits": {"named_not_called": [23, 23]}, "simple": null, "search": 14, "reading": {"raw_top_to_bottom": 168563, "raw_search_then_read": 127065, "steps_in_order": 8203, "suggestions_then_steps": 10349}},
+  {"dataset": "trail-gaia", "id": "cbefff615c15f4de61bd0ffd1ce97d2e", "split": "heldout", "steps": 9, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 58684, "raw_search_then_read": 202673, "steps_in_order": 5264, "suggestions_then_steps": 1833}},
+  {"dataset": "trail-gaia", "id": "d277cf50c742ad43ddf128587f59b363", "split": "heldout", "steps": 27, "first": [19], "first_any": [8], "hits": {"failed_action": [5, 7], "named_not_called": [22, 22]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 486526, "raw_search_then_read": 441389, "steps_in_order": 18754, "suggestions_then_steps": 19095}},
+  {"dataset": "trail-gaia", "id": "d2868d12880a41ad5ed1fb3bb39159d5", "split": "heldout", "steps": 15, "first": [], "first_any": [], "hits": {"named_not_called": [10, 10]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "d67a8ae853c0b8ed0e55f7fafe4e2f64", "split": "heldout", "steps": 9, "first": [4], "first_any": [4], "hits": {"failed_action": [2, 3], "named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [2, 2]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 104085, "raw_search_then_read": 249352, "steps_in_order": 6684, "suggestions_then_steps": 6684}},
+  {"dataset": "trail-gaia", "id": "d7f2f823ff4d4d8bbec1039c6c302a06", "split": "dev", "steps": 13, "first": [1], "first_any": [1], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 61264, "raw_search_then_read": 37472, "steps_in_order": 4069, "suggestions_then_steps": 5660}},
+  {"dataset": "trail-gaia", "id": "d857dc7d137db732306e97c3820652bd", "split": "dev", "steps": 9, "first": [4], "first_any": [4], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [4, 4]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 145720, "raw_search_then_read": 123213, "steps_in_order": 7333, "suggestions_then_steps": 3060}},
+  {"dataset": "trail-gaia", "id": "d9a8dff7edce2d1b15ed4769886d9a2a", "split": "heldout", "steps": 13, "first": [2], "first_any": [1], "hits": {"failed_action": [6, 7], "named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [6, 6], "next_speaker_complains": [2, 4]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 54379, "raw_search_then_read": 305240, "steps_in_order": 4245, "suggestions_then_steps": 1322}},
+  {"dataset": "trail-gaia", "id": "dbc070b918d4a052c0b686081408fb52", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 85206, "raw_search_then_read": 62434, "steps_in_order": 2808, "suggestions_then_steps": 661}},
+  {"dataset": "trail-gaia", "id": "dcb89b6b049d424caf4c3e5fcd22c84c", "split": "heldout", "steps": 80, "first": [], "first_any": [9, 10], "hits": {"failed_action": [22, 24], "named_not_called": [75, 75], "undeclared_argument": [22, 23], "retry_loop": [25, 23], "ignored_result": [25, 24], "task_drift": [8, 8]}, "simple": 8, "search": 10, "reading": null},
+  {"dataset": "trail-gaia", "id": "e491d73ca2fd8a2a6f8984feb1c408a3", "split": "dev", "steps": 12, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 4]}, "simple": 4, "search": 0, "reading": {"raw_top_to_bottom": 106772, "raw_search_then_read": 79960, "steps_in_order": 2937, "suggestions_then_steps": 682}},
+  {"dataset": "trail-gaia", "id": "e6ca28af6722fc00fc7294d1b291bea4", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [0, 0]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 55977, "raw_search_then_read": 142617, "steps_in_order": 3968, "suggestions_then_steps": 3968}},
+  {"dataset": "trail-gaia", "id": "e7d5dd0d36db95a40a4fbe258edd0aba", "split": "dev", "steps": 43, "first": [16, 17], "first_any": [8], "hits": {"failed_action": [15, 17], "named_not_called": [38, 38], "undeclared_argument": [15, 16], "retry_loop": [31, 29], "ignored_result": [31, 30], "task_drift": [20, 20]}, "simple": 17, "search": 13, "reading": {"raw_top_to_bottom": 395794, "raw_search_then_read": 1763429, "steps_in_order": 23273, "suggestions_then_steps": 23791}},
+  {"dataset": "trail-gaia", "id": "ea313eef484bb042ddb079771359c8e6", "split": "heldout", "steps": 19, "first": [18], "first_any": [18], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 632861, "raw_search_then_read": 586274, "steps_in_order": 29159, "suggestions_then_steps": 29159}},
+  {"dataset": "trail-gaia", "id": "eb42da715add1437eced9e494b0f62f7", "split": "dev", "steps": 20, "first": [7], "first_any": [5], "hits": {"failed_action": [2, 4], "named_not_called": [5, 5], "invented_data": [2, 2], "next_speaker_complains": [10, 13]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 232880, "raw_search_then_read": 209315, "steps_in_order": 7076, "suggestions_then_steps": 7410}},
+  {"dataset": "trail-gaia", "id": "ee9335fbe7329b273a8d922bd3f73b84", "split": "dev", "steps": 38, "first": [2], "first_any": [2], "hits": {"failed_action": [5, 7], "undeclared_argument": [15, 16], "next_speaker_complains": [29, 31], "ignored_result": [23, 22]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 118425, "raw_search_then_read": 95881, "steps_in_order": 4332, "suggestions_then_steps": 7738}},
+  {"dataset": "trail-gaia", "id": "ee939c276d2bdab808593f5121c52faf", "split": "dev", "steps": 86, "first": [38, 39], "first_any": [12], "hits": {"failed_action": [12, 14], "undeclared_argument": [12, 13], "next_speaker_complains": [49, 51], "retry_loop": [26, 24], "ignored_result": [15, 14]}, "simple": 14, "search": 14, "reading": {"raw_top_to_bottom": 986712, "raw_search_then_read": 3815788, "steps_in_order": 15799, "suggestions_then_steps": 16134}},
+  {"dataset": "trail-gaia", "id": "ef0207e4427fe22aeb1c2105932b74d7", "split": "dev", "steps": 49, "first": [16, 17], "first_any": [16, 17], "hits": {"failed_action": [15, 17], "undeclared_argument": [15, 16], "next_speaker_complains": [15, 18], "ignored_result": [15, 14], "task_drift": [8, 8]}, "simple": 8, "search": 10, "reading": {"raw_top_to_bottom": 408971, "raw_search_then_read": 1968526, "steps_in_order": 21889, "suggestions_then_steps": 21889}},
+  {"dataset": "trail-gaia", "id": "f04b425c107f7b972209528a46c407d9", "split": "heldout", "steps": 23, "first": [5], "first_any": [5], "hits": {"failed_action": [2, 4], "named_not_called": [5, 5], "invented_data": [18, 18]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 120868, "raw_search_then_read": 812409, "steps_in_order": 6339, "suggestions_then_steps": 2078}},
+  {"dataset": "trail-gaia", "id": "f2de3b74884dc2312bb0fbf7c9867a9c", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2], "invented_data": [2, 2], "next_speaker_complains": [2, 6]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 50091, "raw_search_then_read": 128731, "steps_in_order": 2824, "suggestions_then_steps": 1200}},
+  {"dataset": "trail-gaia", "id": "f39aec9b8a61fd2aaed5849cc00bc165", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"named_not_called": [2, 2], "never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 49589, "raw_search_then_read": 124919, "steps_in_order": 2778, "suggestions_then_steps": 704}},
+  {"dataset": "trail-gaia", "id": "f510c80d120dc75e4259704184ee802d", "split": "dev", "steps": 7, "first": [], "first_any": [], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": null},
+  {"dataset": "trail-gaia", "id": "f5a297c9b9bc74ca0b1060b1c4c99c0f", "split": "heldout", "steps": 31, "first": [1], "first_any": [1], "hits": {"ignored_result": [16, 15]}, "simple": 15, "search": 14, "reading": {"raw_top_to_bottom": 75440, "raw_search_then_read": 51555, "steps_in_order": 2682, "suggestions_then_steps": 2822}},
+  {"dataset": "trail-gaia", "id": "f75d18151ad96809e922a80ebe2a171e", "split": "dev", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 55950, "raw_search_then_read": 143565, "steps_in_order": 4441, "suggestions_then_steps": 775}},
+  {"dataset": "trail-gaia", "id": "f84e4dfe98f92d8d39a1e00115cd77df", "split": "heldout", "steps": 68, "first": [9, 10], "first_any": [9, 10], "hits": {"failed_action": [41, 43], "named_not_called": [63, 63], "undeclared_argument": [41, 42], "retry_loop": [44, 42], "ignored_result": [44, 43], "task_drift": [11, 11]}, "simple": 11, "search": 7, "reading": {"raw_top_to_bottom": 263413, "raw_search_then_read": 3646138, "steps_in_order": 11445, "suggestions_then_steps": 14723}},
+  {"dataset": "trail-gaia", "id": "fa31e4af04a2469c88d6e8845e8aac69", "split": "dev", "steps": 9, "first": [], "first_any": [], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": 0, "reading": null},
+  {"dataset": "trail-gaia", "id": "fb3333ca30eb8af56d4f31839ca9e317", "split": "heldout", "steps": 7, "first": [2], "first_any": [1], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 92482, "raw_search_then_read": 68865, "steps_in_order": 4297, "suggestions_then_steps": 1413}},
+  {"dataset": "trail-gaia", "id": "fcdcb46c7df316b571138b53bd3c822a", "split": "heldout", "steps": 12, "first": [4], "first_any": [1], "hits": {"named_not_called": [7, 7], "never_used_tools": [2, 2], "invented_data": [0, 0]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 143537, "raw_search_then_read": 106734, "steps_in_order": 7361, "suggestions_then_steps": 7731}},
+  {"dataset": "trail-swe", "id": "0e6f7928953ab5a568bae640ce915cc3", "split": "dev", "steps": 30, "first": [4], "first_any": [2], "hits": {"failed_action": [14, 15]}, "simple": 15, "search": 2, "reading": {"raw_top_to_bottom": 113894, "raw_search_then_read": 1465920, "steps_in_order": 4025, "suggestions_then_steps": 5944}},
+  {"dataset": "trail-swe", "id": "0f7f322da4c91fef845b1aee25eac003", "split": "dev", "steps": 50, "first": [10], "first_any": [10], "hits": {"next_speaker_complains": [2, 4], "empty_result": [2, 3]}, "simple": null, "search": 10, "reading": {"raw_top_to_bottom": 233592, "raw_search_then_read": 3276790, "steps_in_order": 3421, "suggestions_then_steps": 3421}},
+  {"dataset": "trail-swe", "id": "2102eea2af6327834c8bd97b1488474c", "split": "heldout", "steps": 20, "first": [2], "first_any": [2], "hits": {"failed_action": [0, 1], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 114133, "raw_search_then_read": 763186, "steps_in_order": 1704, "suggestions_then_steps": 1704}},
+  {"dataset": "trail-swe", "id": "272cdc645b731837366576b37d40fb65", "split": "dev", "steps": 56, "first": [6], "first_any": [6], "hits": {"failed_action": [42, 43], "next_speaker_complains": [4, 6]}, "simple": 43, "search": 4, "reading": {"raw_top_to_bottom": 157994, "raw_search_then_read": 3389572, "steps_in_order": 6149, "suggestions_then_steps": 10698}},
+  {"dataset": "trail-swe", "id": "3e65ac7e09b0edd2a5f6b0b18df20f65", "split": "heldout", "steps": 48, "first": [8], "first_any": [2], "hits": {"failed_action": [0, 1], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 1, "reading": {"raw_top_to_bottom": 410972, "raw_search_then_read": 3876740, "steps_in_order": 17991, "suggestions_then_steps": 17991}},
+  {"dataset": "trail-swe", "id": "567b83e63b59748d46419aa05ee50256", "split": "heldout", "steps": 12, "first": [3], "first_any": [3], "hits": {"failed_action": [0, 0], "next_speaker_complains": [1, 3]}, "simple": 0, "search": 0, "reading": {"raw_top_to_bottom": 139553, "raw_search_then_read": 1758056, "steps_in_order": 52254, "suggestions_then_steps": 52254}},
+  {"dataset": "trail-swe", "id": "58220f414fdb39dd7bcedaef6f89c6da", "split": "heldout", "steps": 30, "first": [0], "first_any": [0], "hits": {"failed_action": [2, 3], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 31900, "raw_search_then_read": 0, "steps_in_order": 606, "suggestions_then_steps": 1632}},
+  {"dataset": "trail-swe", "id": "58bfe9dde723516f4d9366eb6b4b6388", "split": "heldout", "steps": 22, "first": [2], "first_any": [2], "hits": {}, "simple": null, "search": 2, "reading": {"raw_top_to_bottom": 77376, "raw_search_then_read": 923246, "steps_in_order": 2847, "suggestions_then_steps": 2847}},
+  {"dataset": "trail-swe", "id": "68b2aa2892a6fb749227d827c7463806", "split": "dev", "steps": 52, "first": [4], "first_any": [2], "hits": {"failed_action": [36, 37], "next_speaker_complains": [4, 6], "empty_result": [4, 5]}, "simple": 37, "search": 0, "reading": {"raw_top_to_bottom": 115826, "raw_search_then_read": 3443651, "steps_in_order": 5346, "suggestions_then_steps": 2107}},
+  {"dataset": "trail-swe", "id": "72822db6e120878d916b515c2501246b", "split": "dev", "steps": 13, "first": [], "first_any": [4], "hits": {"next_speaker_complains": [2, 4], "empty_result": [11, 12]}, "simple": null, "search": 0, "reading": null},
+  {"dataset": "trail-swe", "id": "790482a54f9837ee5bcd410b9d7595b9", "split": "dev", "steps": 30, "first": [2], "first_any": [2], "hits": {"failed_action": [14, 15], "next_speaker_complains": [24, 26]}, "simple": 15, "search": 13, "reading": {"raw_top_to_bottom": 69713, "raw_search_then_read": 1474151, "steps_in_order": 2024, "suggestions_then_steps": 8485}},
+  {"dataset": "trail-swe", "id": "7930cbe4edc3f5ebec88c6c1b8bb4fb9", "split": "heldout", "steps": 22, "first": [14], "first_any": [2], "hits": {"next_speaker_complains": [4, 6]}, "simple": null, "search": 12, "reading": {"raw_top_to_bottom": 426826, "raw_search_then_read": 1152855, "steps_in_order": 20597, "suggestions_then_steps": 20597}},
+  {"dataset": "trail-swe", "id": "7ddf86eec0423e66949f63319f5efdb1", "split": "dev", "steps": 40, "first": [20], "first_any": [2], "hits": {"failed_action": [0, 1], "next_speaker_complains": [10, 12], "empty_result": [10, 11]}, "simple": 1, "search": 1, "reading": {"raw_top_to_bottom": 4542847, "raw_search_then_read": 12616830, "steps_in_order": 117358, "suggestions_then_steps": 117358}},
+  {"dataset": "trail-swe", "id": "81d7ec041d71e4e6d97b6332a8182e78", "split": "dev", "steps": 16, "first": [5], "first_any": [5], "hits": {"failed_action": [0, 0], "next_speaker_complains": [3, 5]}, "simple": 0, "search": 0, "reading": {"raw_top_to_bottom": 116415, "raw_search_then_read": 902597, "steps_in_order": 4022, "suggestions_then_steps": 4022}},
+  {"dataset": "trail-swe", "id": "83bce802f0f19098f351cf9dcd6d88e7", "split": "heldout", "steps": 36, "first": [3], "first_any": [3], "hits": {"failed_action": [0, 0], "next_speaker_complains": [3, 5]}, "simple": 0, "search": 0, "reading": {"raw_top_to_bottom": 77337, "raw_search_then_read": 2115241, "steps_in_order": 2667, "suggestions_then_steps": 1273}},
+  {"dataset": "trail-swe", "id": "8ddae19d9258d2d17b1a1b63066f3fd1", "split": "dev", "steps": 50, "first": [16], "first_any": [16], "hits": {"failed_action": [44, 45], "next_speaker_complains": [22, 24]}, "simple": 45, "search": 6, "reading": {"raw_top_to_bottom": 605227, "raw_search_then_read": 4023710, "steps_in_order": 23300, "suggestions_then_steps": 27489}},
+  {"dataset": "trail-swe", "id": "8fa1892f94c9cfd3b66e60b5571cdc86", "split": "dev", "steps": 20, "first": [2], "first_any": [2], "hits": {"invented_data": [14, 14]}, "simple": null, "search": 2, "reading": {"raw_top_to_bottom": 68209, "raw_search_then_read": 914886, "steps_in_order": 2110, "suggestions_then_steps": 3805}},
+  {"dataset": "trail-swe", "id": "9b97e5909765c893f941e3a106f51b06", "split": "heldout", "steps": 48, "first": [2], "first_any": [2], "hits": {"failed_action": [0, 1], "next_speaker_complains": [2, 4], "empty_result": [2, 3]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 252711, "raw_search_then_read": 4833107, "steps_in_order": 20363, "suggestions_then_steps": 1483}},
+  {"dataset": "trail-swe", "id": "a18532f8923099230c813bf79515d33b", "split": "heldout", "steps": 20, "first": [], "first_any": [], "hits": {"invented_data": [14, 14], "next_speaker_complains": [2, 4]}, "simple": null, "search": 1, "reading": null},
+  {"dataset": "trail-swe", "id": "af1931b778d7a82ca6a1f7dfdb9aa8bb", "split": "heldout", "steps": 40, "first": [2], "first_any": [2], "hits": {"failed_action": [32, 33], "next_speaker_complains": [32, 34], "empty_result": [10, 11]}, "simple": 33, "search": 0, "reading": {"raw_top_to_bottom": 81461, "raw_search_then_read": 2488560, "steps_in_order": 1596, "suggestions_then_steps": 4123}},
+  {"dataset": "trail-swe", "id": "b1faa4956c1e33f2fef3cf77acad8902", "split": "dev", "steps": 28, "first": [2], "first_any": [2], "hits": {"failed_action": [0, 1]}, "simple": 1, "search": 1, "reading": {"raw_top_to_bottom": 836950, "raw_search_then_read": 6860723, "steps_in_order": 89837, "suggestions_then_steps": 89837}},
+  {"dataset": "trail-swe", "id": "b4f13f317583e7ad2ed96a499e7b8f60", "split": "dev", "steps": 32, "first": [2], "first_any": [2], "hits": {"failed_action": [0, 1], "invented_data": [22, 22], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 1, "reading": {"raw_top_to_bottom": 76003, "raw_search_then_read": 1224184, "steps_in_order": 1535, "suggestions_then_steps": 3585}},
+  {"dataset": "trail-swe", "id": "c104d0e28f4f8dddeea1dd90b4138e5a", "split": "heldout", "steps": 32, "first": [18], "first_any": [18], "hits": {}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 634295, "raw_search_then_read": 2202217, "steps_in_order": 30875, "suggestions_then_steps": 30875}},
+  {"dataset": "trail-swe", "id": "cc73c286ecf30f00343373faed722f29", "split": "heldout", "steps": 22, "first": [8], "first_any": [2], "hits": {"next_speaker_complains": [0, 2]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 325181, "raw_search_then_read": 2359708, "steps_in_order": 59113, "suggestions_then_steps": 59113}},
+  {"dataset": "trail-swe", "id": "d63514eb0007c4de6f10b375403d090c", "split": "heldout", "steps": 52, "first": [2], "first_any": [2], "hits": {"failed_action": [46, 47]}, "simple": 47, "search": 8, "reading": {"raw_top_to_bottom": 68573, "raw_search_then_read": 2879233, "steps_in_order": 1179, "suggestions_then_steps": 3041}},
+  {"dataset": "trail-swe", "id": "da17836ad8ecb77066313bdcbf25547a", "split": "dev", "steps": 14, "first": [5], "first_any": [3], "hits": {"failed_action": [0, 0]}, "simple": 0, "search": 0, "reading": {"raw_top_to_bottom": 122774, "raw_search_then_read": 815508, "steps_in_order": 8608, "suggestions_then_steps": 8608}},
+  {"dataset": "trail-swe", "id": "e7bdf7bbf6b931c3be95afe323704041", "split": "dev", "steps": 26, "first": [2], "first_any": [2], "hits": {"failed_action": [14, 15], "invented_data": [22, 22], "next_speaker_complains": [14, 16]}, "simple": 15, "search": 8, "reading": {"raw_top_to_bottom": 68835, "raw_search_then_read": 1200109, "steps_in_order": 1856, "suggestions_then_steps": 5070}},
+  {"dataset": "trail-swe", "id": "e88b6bbc943971964ce88bf46c5cf76f", "split": "heldout", "steps": 42, "first": [8], "first_any": [8], "hits": {"failed_action": [34, 35], "next_speaker_complains": [4, 6], "empty_result": [24, 25]}, "simple": 35, "search": 4, "reading": {"raw_top_to_bottom": 251470, "raw_search_then_read": 4597759, "steps_in_order": 9364, "suggestions_then_steps": 17467}},
+  {"dataset": "trail-swe", "id": "f12834d0194e0a3d406d1fe2e23d9fae", "split": "heldout", "steps": 16, "first": [3], "first_any": [3], "hits": {"failed_action": [0, 0], "next_speaker_complains": [1, 3]}, "simple": 0, "search": 0, "reading": {"raw_top_to_bottom": 95483, "raw_search_then_read": 716175, "steps_in_order": 2654, "suggestions_then_steps": 2654}},
+  {"dataset": "trail-swe", "id": "fa4a1e7a2eb87324ae399ad7efe5be5e", "split": "heldout", "steps": 34, "first": [4], "first_any": [2], "hits": {"failed_action": [18, 19]}, "simple": 19, "search": 2, "reading": {"raw_top_to_bottom": 120310, "raw_search_then_read": 1730565, "steps_in_order": 5217, "suggestions_then_steps": 7229}},
+  {"dataset": "trail-swe", "id": "fdaf88f3c0437bf27438b60ba4102c8a", "split": "dev", "steps": 28, "first": [4], "first_any": [4], "hits": {"failed_action": [20, 21], "next_speaker_complains": [2, 4], "empty_result": [10, 11]}, "simple": 21, "search": 4, "reading": {"raw_top_to_bottom": 123267, "raw_search_then_read": 1289389, "steps_in_order": 3027, "suggestions_then_steps": 8390}},
+  {"dataset": "whowhen-auto", "id": "1", "split": "dev", "steps": 6, "first": [0], "first_any": [0], "hits": {"invented_data": [0, 0]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3386, "raw_search_then_read": 8895, "steps_in_order": 2551, "suggestions_then_steps": 2551}},
+  {"dataset": "whowhen-auto", "id": "10", "split": "dev", "steps": 10, "first": [5], "first_any": [5], "hits": {"failed_action": [5, 6], "next_speaker_complains": [5, 7]}, "simple": 6, "search": 6, "reading": {"raw_top_to_bottom": 5945, "raw_search_then_read": 12146, "steps_in_order": 4654, "suggestions_then_steps": 501}},
+  {"dataset": "whowhen-auto", "id": "100", "split": "heldout", "steps": 10, "first": [2], "first_any": [2], "hits": {}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 4130, "raw_search_then_read": 9443, "steps_in_order": 3319, "suggestions_then_steps": 3319}},
+  {"dataset": "whowhen-auto", "id": "101", "split": "heldout", "steps": 8, "first": [2], "first_any": [2], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3515, "raw_search_then_read": 9624, "steps_in_order": 2664, "suggestions_then_steps": 2664}},
+  {"dataset": "whowhen-auto", "id": "102", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3270, "raw_search_then_read": 3270, "steps_in_order": 2549, "suggestions_then_steps": 1134}},
+  {"dataset": "whowhen-auto", "id": "103", "split": "dev", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [3, 4], "invented_data": [3, 3], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 0, "reading": {"raw_top_to_bottom": 17552, "raw_search_then_read": 30442, "steps_in_order": 16490, "suggestions_then_steps": 3381}},
+  {"dataset": "whowhen-auto", "id": "104", "split": "heldout", "steps": 10, "first": [0], "first_any": [0], "hits": {"failed_action": [7, 8], "invented_data": [2, 2], "next_speaker_complains": [0, 2]}, "simple": 8, "search": 0, "reading": {"raw_top_to_bottom": 1744, "raw_search_then_read": 1307, "steps_in_order": 1154, "suggestions_then_steps": 3011}},
+  {"dataset": "whowhen-auto", "id": "105", "split": "dev", "steps": 8, "first": [6], "first_any": [6], "hits": {"empty_result": [1, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 8431, "raw_search_then_read": 14915, "steps_in_order": 7205, "suggestions_then_steps": 7205}},
+  {"dataset": "whowhen-auto", "id": "106", "split": "dev", "steps": 6, "first": [0], "first_any": [0], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 2185, "raw_search_then_read": 11027, "steps_in_order": 1687, "suggestions_then_steps": 3223}},
+  {"dataset": "whowhen-auto", "id": "107", "split": "heldout", "steps": 8, "first": [6], "first_any": [6], "hits": {"failed_action": [2, 3]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 13525, "raw_search_then_read": 20581, "steps_in_order": 12212, "suggestions_then_steps": 12212}},
+  {"dataset": "whowhen-auto", "id": "108", "split": "dev", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [4, 5]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 66934, "raw_search_then_read": 77026, "steps_in_order": 64940, "suggestions_then_steps": 64940}},
+  {"dataset": "whowhen-auto", "id": "109", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [3, 4], "next_speaker_complains": [5, 7]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 5853, "raw_search_then_read": 28224, "steps_in_order": 5142, "suggestions_then_steps": 9152}},
+  {"dataset": "whowhen-auto", "id": "11", "split": "dev", "steps": 10, "first": [6], "first_any": [6], "hits": {"failed_action": [6, 7], "next_speaker_complains": [4, 6], "empty_result": [4, 5]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 10765, "raw_search_then_read": 20511, "steps_in_order": 9400, "suggestions_then_steps": 2216}},
+  {"dataset": "whowhen-auto", "id": "110", "split": "dev", "steps": 9, "first": [5], "first_any": [5], "hits": {"failed_action": [3, 4]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 49365, "raw_search_then_read": 42376, "steps_in_order": 47596, "suggestions_then_steps": 47596}},
+  {"dataset": "whowhen-auto", "id": "111", "split": "dev", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [1, 2], "invented_data": [0, 0], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 0, "reading": {"raw_top_to_bottom": 12887, "raw_search_then_read": 27452, "steps_in_order": 11300, "suggestions_then_steps": 11300}},
+  {"dataset": "whowhen-auto", "id": "112", "split": "heldout", "steps": 10, "first": [4], "first_any": [4], "hits": {"failed_action": [0, 1], "invented_data": [0, 0], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 8167, "raw_search_then_read": 7789, "steps_in_order": 7002, "suggestions_then_steps": 7002}},
+  {"dataset": "whowhen-auto", "id": "113", "split": "heldout", "steps": 9, "first": [7], "first_any": [7], "hits": {"failed_action": [3, 4], "invented_data": [7, 7], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 19178, "raw_search_then_read": 28152, "steps_in_order": 17471, "suggestions_then_steps": 6620}},
+  {"dataset": "whowhen-auto", "id": "114", "split": "heldout", "steps": 7, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "invented_data": [0, 0], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 0, "reading": {"raw_top_to_bottom": 5988, "raw_search_then_read": 19996, "steps_in_order": 5179, "suggestions_then_steps": 3857}},
+  {"dataset": "whowhen-auto", "id": "115", "split": "dev", "steps": 7, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1], "invented_data": [1, 1], "next_speaker_complains": [0, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4420, "raw_search_then_read": 16558, "steps_in_order": 3650, "suggestions_then_steps": 2468}},
+  {"dataset": "whowhen-auto", "id": "116", "split": "dev", "steps": 10, "first": [7], "first_any": [7], "hits": {"failed_action": [1, 2], "invented_data": [1, 1], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 10199, "raw_search_then_read": 24469, "steps_in_order": 8713, "suggestions_then_steps": 8713}},
+  {"dataset": "whowhen-auto", "id": "117", "split": "heldout", "steps": 7, "first": [0], "first_any": [0], "hits": {"failed_action": [1, 2], "invented_data": [1, 1], "next_speaker_complains": [0, 1], "task_drift": [1, 1]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 1813, "raw_search_then_read": 1198, "steps_in_order": 1056, "suggestions_then_steps": 3914}},
+  {"dataset": "whowhen-auto", "id": "118", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "invented_data": [1, 1], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 3997, "raw_search_then_read": 18007, "steps_in_order": 3267, "suggestions_then_steps": 1806}},
+  {"dataset": "whowhen-auto", "id": "119", "split": "heldout", "steps": 8, "first": [0], "first_any": [0], "hits": {"failed_action": [2, 3], "invented_data": [0, 0], "next_speaker_complains": [0, 2], "empty_result": [0, 1]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 3053, "raw_search_then_read": 12489, "steps_in_order": 2442, "suggestions_then_steps": 2442}},
+  {"dataset": "whowhen-auto", "id": "12", "split": "heldout", "steps": 5, "first": [1], "first_any": [1], "hits": {}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 3906, "raw_search_then_read": 10942, "steps_in_order": 3237, "suggestions_then_steps": 3237}},
+  {"dataset": "whowhen-auto", "id": "120", "split": "heldout", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [1, 2], "invented_data": [7, 7], "empty_result": [3, 4]}, "simple": 2, "search": 0, "reading": {"raw_top_to_bottom": 18322, "raw_search_then_read": 28644, "steps_in_order": 16495, "suggestions_then_steps": 16495}},
+  {"dataset": "whowhen-auto", "id": "121", "split": "dev", "steps": 7, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "invented_data": [1, 1], "next_speaker_complains": [0, 1]}, "simple": 2, "search": 0, "reading": {"raw_top_to_bottom": 4741, "raw_search_then_read": 4270, "steps_in_order": 3914, "suggestions_then_steps": 2858}},
+  {"dataset": "whowhen-auto", "id": "122", "split": "dev", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [3, 4], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 4432, "raw_search_then_read": 14935, "steps_in_order": 3512, "suggestions_then_steps": 663}},
+  {"dataset": "whowhen-auto", "id": "123", "split": "dev", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [3, 4], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 5024, "raw_search_then_read": 13487, "steps_in_order": 4113, "suggestions_then_steps": 1553}},
+  {"dataset": "whowhen-auto", "id": "124", "split": "dev", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [8, 9]}, "simple": 9, "search": 9, "reading": {"raw_top_to_bottom": 9774, "raw_search_then_read": 14651, "steps_in_order": 8246, "suggestions_then_steps": 404}},
+  {"dataset": "whowhen-auto", "id": "125", "split": "dev", "steps": 10, "first": [5], "first_any": [5], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 5620, "raw_search_then_read": 11789, "steps_in_order": 4435, "suggestions_then_steps": 4435}},
+  {"dataset": "whowhen-auto", "id": "126", "split": "dev", "steps": 8, "first": [5], "first_any": [5], "hits": {"failed_action": [1, 2], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 10275, "raw_search_then_read": 20514, "steps_in_order": 8933, "suggestions_then_steps": 8933}},
+  {"dataset": "whowhen-auto", "id": "13", "split": "heldout", "steps": 10, "first": [4], "first_any": [4], "hits": {"failed_action": [1, 2], "next_speaker_complains": [3, 4]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 10736, "raw_search_then_read": 26046, "steps_in_order": 9531, "suggestions_then_steps": 9531}},
+  {"dataset": "whowhen-auto", "id": "14", "split": "dev", "steps": 10, "first": [2], "first_any": [2], "hits": {"next_speaker_complains": [1, 3]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 7642, "raw_search_then_read": 6370, "steps_in_order": 6590, "suggestions_then_steps": 6590}},
+  {"dataset": "whowhen-auto", "id": "15", "split": "heldout", "steps": 10, "first": [6], "first_any": [6], "hits": {"failed_action": [4, 5], "next_speaker_complains": [4, 6]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 10317, "raw_search_then_read": 17130, "steps_in_order": 8427, "suggestions_then_steps": 8427}},
+  {"dataset": "whowhen-auto", "id": "16", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 4314, "raw_search_then_read": 11325, "steps_in_order": 3598, "suggestions_then_steps": 1970}},
+  {"dataset": "whowhen-auto", "id": "17", "split": "heldout", "steps": 10, "first": [4], "first_any": [4], "hits": {"invented_data": [1, 1], "next_speaker_complains": [4, 6], "empty_result": [4, 5]}, "simple": null, "search": 6, "reading": {"raw_top_to_bottom": 6642, "raw_search_then_read": 19021, "steps_in_order": 5567, "suggestions_then_steps": 2684}},
+  {"dataset": "whowhen-auto", "id": "18", "split": "dev", "steps": 10, "first": [7], "first_any": [7], "hits": {"failed_action": [4, 5], "next_speaker_complains": [1, 2]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 13249, "raw_search_then_read": 25446, "steps_in_order": 11626, "suggestions_then_steps": 11626}},
+  {"dataset": "whowhen-auto", "id": "19", "split": "heldout", "steps": 10, "first": [0], "first_any": [0], "hits": {"never_used_tools": [1, 1], "next_speaker_complains": [4, 6]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 2583, "raw_search_then_read": 1328, "steps_in_order": 1165, "suggestions_then_steps": 1591}},
+  {"dataset": "whowhen-auto", "id": "2", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {"invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4888, "raw_search_then_read": 16253, "steps_in_order": 4040, "suggestions_then_steps": 2422}},
+  {"dataset": "whowhen-auto", "id": "20", "split": "dev", "steps": 10, "first": [0], "first_any": [0], "hits": {"failed_action": [5, 6]}, "simple": 6, "search": 0, "reading": {"raw_top_to_bottom": 3746, "raw_search_then_read": 3426, "steps_in_order": 3222, "suggestions_then_steps": 5393}},
+  {"dataset": "whowhen-auto", "id": "21", "split": "dev", "steps": 6, "first": [0], "first_any": [0], "hits": {"never_used_tools": [1, 1], "next_speaker_complains": [1, 2]}, "simple": null, "search": 1, "reading": {"raw_top_to_bottom": 1534, "raw_search_then_read": 5984, "steps_in_order": 1076, "suggestions_then_steps": 3026}},
+  {"dataset": "whowhen-auto", "id": "22", "split": "dev", "steps": 6, "first": [0], "first_any": [0], "hits": {"next_speaker_complains": [0, 2]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 2397, "raw_search_then_read": 1609, "steps_in_order": 1447, "suggestions_then_steps": 1447}},
+  {"dataset": "whowhen-auto", "id": "23", "split": "heldout", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [3, 4], "next_speaker_complains": [3, 5], "empty_result": [7, 8]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 4014, "raw_search_then_read": 14108, "steps_in_order": 3036, "suggestions_then_steps": 501}},
+  {"dataset": "whowhen-auto", "id": "24", "split": "dev", "steps": 10, "first": [0], "first_any": [0], "hits": {"invented_data": [4, 4], "next_speaker_complains": [0, 2]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 2026, "raw_search_then_read": 1307, "steps_in_order": 1154, "suggestions_then_steps": 2275}},
+  {"dataset": "whowhen-auto", "id": "25", "split": "dev", "steps": 10, "first": [4], "first_any": [4], "hits": {"failed_action": [1, 2], "invented_data": [6, 6], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 14990, "raw_search_then_read": 8802, "steps_in_order": 13558, "suggestions_then_steps": 15365}},
+  {"dataset": "whowhen-auto", "id": "26", "split": "dev", "steps": 9, "first": [3], "first_any": [3], "hits": {"invented_data": [3, 3]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 8155, "raw_search_then_read": 16630, "steps_in_order": 7164, "suggestions_then_steps": 581}},
+  {"dataset": "whowhen-auto", "id": "27", "split": "dev", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 3420, "raw_search_then_read": 16023, "steps_in_order": 2502, "suggestions_then_steps": 791}},
+  {"dataset": "whowhen-auto", "id": "28", "split": "dev", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [8, 9], "invented_data": [8, 8]}, "simple": 9, "search": 0, "reading": {"raw_top_to_bottom": 37027, "raw_search_then_read": 45487, "steps_in_order": 34910, "suggestions_then_steps": 2592}},
+  {"dataset": "whowhen-auto", "id": "29", "split": "heldout", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [4, 5], "next_speaker_complains": [4, 6]}, "simple": 5, "search": 1, "reading": {"raw_top_to_bottom": 13143, "raw_search_then_read": 34015, "steps_in_order": 12007, "suggestions_then_steps": 14462}},
+  {"dataset": "whowhen-auto", "id": "3", "split": "heldout", "steps": 8, "first": [4], "first_any": [4], "hits": {"failed_action": [2, 3], "invented_data": [4, 4], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 0, "reading": {"raw_top_to_bottom": 8131, "raw_search_then_read": 22983, "steps_in_order": 6931, "suggestions_then_steps": 4028}},
+  {"dataset": "whowhen-auto", "id": "30", "split": "dev", "steps": 7, "first": [3], "first_any": [3], "hits": {"never_used_tools": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4877, "raw_search_then_read": 14459, "steps_in_order": 3138, "suggestions_then_steps": 3138}},
+  {"dataset": "whowhen-auto", "id": "31", "split": "dev", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [1, 2], "next_speaker_complains": [3, 4]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 10090, "raw_search_then_read": 21358, "steps_in_order": 8988, "suggestions_then_steps": 3562}},
+  {"dataset": "whowhen-auto", "id": "32", "split": "dev", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 2217, "raw_search_then_read": 12875, "steps_in_order": 1610, "suggestions_then_steps": 475}},
+  {"dataset": "whowhen-auto", "id": "33", "split": "heldout", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [4, 5], "invented_data": [4, 4], "next_speaker_complains": [4, 6]}, "simple": 5, "search": 2, "reading": {"raw_top_to_bottom": 12638, "raw_search_then_read": 22430, "steps_in_order": 10975, "suggestions_then_steps": 10975}},
+  {"dataset": "whowhen-auto", "id": "34", "split": "dev", "steps": 8, "first": [4], "first_any": [4], "hits": {"empty_result": [2, 3]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4699, "raw_search_then_read": 13427, "steps_in_order": 3672, "suggestions_then_steps": 3672}},
+  {"dataset": "whowhen-auto", "id": "35", "split": "heldout", "steps": 10, "first": [8], "first_any": [8], "hits": {}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 41529, "raw_search_then_read": 54670, "steps_in_order": 49422, "suggestions_then_steps": 49422}},
+  {"dataset": "whowhen-auto", "id": "36", "split": "dev", "steps": 9, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 3], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 0, "reading": {"raw_top_to_bottom": 7250, "raw_search_then_read": 20693, "steps_in_order": 6250, "suggestions_then_steps": 1234}},
+  {"dataset": "whowhen-auto", "id": "37", "split": "heldout", "steps": 6, "first": [1], "first_any": [1], "hits": {"failed_action": [2, 3], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 5788, "raw_search_then_read": 15002, "steps_in_order": 4602, "suggestions_then_steps": 6421}},
+  {"dataset": "whowhen-auto", "id": "38", "split": "heldout", "steps": 6, "first": [2], "first_any": [2], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3032, "raw_search_then_read": 8999, "steps_in_order": 2277, "suggestions_then_steps": 2277}},
+  {"dataset": "whowhen-auto", "id": "39", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 6404, "raw_search_then_read": 15778, "steps_in_order": 5370, "suggestions_then_steps": 2205}},
+  {"dataset": "whowhen-auto", "id": "4", "split": "dev", "steps": 8, "first": [2], "first_any": [2], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3729, "raw_search_then_read": 13014, "steps_in_order": 2720, "suggestions_then_steps": 2720}},
+  {"dataset": "whowhen-auto", "id": "40", "split": "heldout", "steps": 9, "first": [3], "first_any": [3], "hits": {"failed_action": [1, 2], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 5645, "raw_search_then_read": 17787, "steps_in_order": 4640, "suggestions_then_steps": 4640}},
+  {"dataset": "whowhen-auto", "id": "41", "split": "heldout", "steps": 6, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4719, "raw_search_then_read": 11303, "steps_in_order": 3126, "suggestions_then_steps": 1240}},
+  {"dataset": "whowhen-auto", "id": "42", "split": "dev", "steps": 6, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4237, "raw_search_then_read": 13940, "steps_in_order": 3446, "suggestions_then_steps": 1948}},
+  {"dataset": "whowhen-auto", "id": "43", "split": "dev", "steps": 9, "first": [0], "first_any": [0], "hits": {"invented_data": [0, 0], "empty_result": [0, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3167, "raw_search_then_read": 11681, "steps_in_order": 2542, "suggestions_then_steps": 2542}},
+  {"dataset": "whowhen-auto", "id": "44", "split": "dev", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 2787, "raw_search_then_read": 11294, "steps_in_order": 2035, "suggestions_then_steps": 628}},
+  {"dataset": "whowhen-auto", "id": "45", "split": "heldout", "steps": 5, "first": [1], "first_any": [1], "hits": {"invented_data": [0, 0], "next_speaker_complains": [0, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4127, "raw_search_then_read": 12959, "steps_in_order": 3285, "suggestions_then_steps": 3285}},
+  {"dataset": "whowhen-auto", "id": "46", "split": "dev", "steps": 7, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 7141, "raw_search_then_read": 16150, "steps_in_order": 5279, "suggestions_then_steps": 1773}},
+  {"dataset": "whowhen-auto", "id": "47", "split": "heldout", "steps": 6, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3884, "raw_search_then_read": 3884, "steps_in_order": 3099, "suggestions_then_steps": 1815}},
+  {"dataset": "whowhen-auto", "id": "48", "split": "heldout", "steps": 10, "first": [6], "first_any": [6], "hits": {"failed_action": [3, 4], "invented_data": [5, 5], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 0, "reading": {"raw_top_to_bottom": 8229, "raw_search_then_read": 23546, "steps_in_order": 6923, "suggestions_then_steps": 6923}},
+  {"dataset": "whowhen-auto", "id": "49", "split": "heldout", "steps": 10, "first": [2], "first_any": [2], "hits": {"failed_action": [2, 3], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 3671, "raw_search_then_read": 13447, "steps_in_order": 2674, "suggestions_then_steps": 545}},
+  {"dataset": "whowhen-auto", "id": "5", "split": "heldout", "steps": 9, "first": [3], "first_any": [3], "hits": {"task_drift": [6, 6]}, "simple": 6, "search": 3, "reading": {"raw_top_to_bottom": 7449, "raw_search_then_read": 2517, "steps_in_order": 6183, "suggestions_then_steps": 6395}},
+  {"dataset": "whowhen-auto", "id": "50", "split": "heldout", "steps": 10, "first": [3], "first_any": [3], "hits": {"failed_action": [3, 4], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 3885, "raw_search_then_read": 11124, "steps_in_order": 2854, "suggestions_then_steps": 739}},
+  {"dataset": "whowhen-auto", "id": "51", "split": "dev", "steps": 6, "first": [0], "first_any": [0], "hits": {"next_speaker_complains": [0, 2]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 2069, "raw_search_then_read": 1609, "steps_in_order": 1447, "suggestions_then_steps": 1447}},
+  {"dataset": "whowhen-auto", "id": "52", "split": "dev", "steps": 10, "first": [0], "first_any": [0], "hits": {"next_speaker_complains": [0, 2], "empty_result": [0, 1]}, "simple": null, "search": 6, "reading": {"raw_top_to_bottom": 2205, "raw_search_then_read": 12920, "steps_in_order": 1728, "suggestions_then_steps": 1728}},
+  {"dataset": "whowhen-auto", "id": "53", "split": "heldout", "steps": 5, "first": [1], "first_any": [1], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3554, "raw_search_then_read": 8956, "steps_in_order": 2942, "suggestions_then_steps": 2942}},
+  {"dataset": "whowhen-auto", "id": "54", "split": "dev", "steps": 10, "first": [5], "first_any": [5], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 6400, "raw_search_then_read": 12454, "steps_in_order": 5206, "suggestions_then_steps": 5206}},
+  {"dataset": "whowhen-auto", "id": "55", "split": "dev", "steps": 10, "first": [5], "first_any": [5], "hits": {"next_speaker_complains": [4, 6]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 19265, "raw_search_then_read": 23313, "steps_in_order": 17820, "suggestions_then_steps": 17820}},
+  {"dataset": "whowhen-auto", "id": "56", "split": "heldout", "steps": 10, "first": [5], "first_any": [5], "hits": {"never_used_tools": [1, 1], "invented_data": [8, 8]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 5820, "raw_search_then_read": 14884, "steps_in_order": 4419, "suggestions_then_steps": 5217}},
+  {"dataset": "whowhen-auto", "id": "57", "split": "heldout", "steps": 5, "first": [0], "first_any": [0], "hits": {"invented_data": [2, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4057, "raw_search_then_read": 15676, "steps_in_order": 3496, "suggestions_then_steps": 4842}},
+  {"dataset": "whowhen-auto", "id": "58", "split": "dev", "steps": 6, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3311, "raw_search_then_read": 12549, "steps_in_order": 2643, "suggestions_then_steps": 1560}},
+  {"dataset": "whowhen-auto", "id": "59", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [0, 1], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 4967, "raw_search_then_read": 4618, "steps_in_order": 4254, "suggestions_then_steps": 4254}},
+  {"dataset": "whowhen-auto", "id": "6", "split": "dev", "steps": 8, "first": [1], "first_any": [1], "hits": {"invented_data": [6, 6], "next_speaker_complains": [1, 3]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3789, "raw_search_then_read": 9645, "steps_in_order": 3042, "suggestions_then_steps": 1554}},
+  {"dataset": "whowhen-auto", "id": "60", "split": "dev", "steps": 10, "first": [3], "first_any": [3], "hits": {"invented_data": [1, 1], "next_speaker_complains": [1, 3]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 5325, "raw_search_then_read": 14701, "steps_in_order": 4281, "suggestions_then_steps": 4281}},
+  {"dataset": "whowhen-auto", "id": "61", "split": "heldout", "steps": 10, "first": [5], "first_any": [5], "hits": {"failed_action": [5, 6], "next_speaker_complains": [2, 4]}, "simple": 6, "search": 6, "reading": {"raw_top_to_bottom": 5566, "raw_search_then_read": 16804, "steps_in_order": 3988, "suggestions_then_steps": 1709}},
+  {"dataset": "whowhen-auto", "id": "62", "split": "heldout", "steps": 7, "first": [2], "first_any": [2], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4688, "raw_search_then_read": 10871, "steps_in_order": 3345, "suggestions_then_steps": 3345}},
+  {"dataset": "whowhen-auto", "id": "63", "split": "dev", "steps": 10, "first": [5], "first_any": [5], "hits": {"invented_data": [0, 0], "next_speaker_complains": [0, 2], "empty_result": [0, 1]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 6340, "raw_search_then_read": 18830, "steps_in_order": 5102, "suggestions_then_steps": 5102}},
+  {"dataset": "whowhen-auto", "id": "64", "split": "dev", "steps": 10, "first": [1], "first_any": [1], "hits": {"next_speaker_complains": [1, 3]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 4079, "raw_search_then_read": 19514, "steps_in_order": 3317, "suggestions_then_steps": 790}},
+  {"dataset": "whowhen-auto", "id": "65", "split": "heldout", "steps": 6, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 2580, "raw_search_then_read": 9081, "steps_in_order": 1959, "suggestions_then_steps": 957}},
+  {"dataset": "whowhen-auto", "id": "66", "split": "dev", "steps": 6, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 2686, "raw_search_then_read": 8626, "steps_in_order": 2050, "suggestions_then_steps": 900}},
+  {"dataset": "whowhen-auto", "id": "67", "split": "heldout", "steps": 10, "first": [4], "first_any": [4], "hits": {"failed_action": [2, 3], "next_speaker_complains": [2, 4]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 8993, "raw_search_then_read": 2558, "steps_in_order": 7809, "suggestions_then_steps": 7809}},
+  {"dataset": "whowhen-auto", "id": "68", "split": "heldout", "steps": 7, "first": [3], "first_any": [3], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 7022, "raw_search_then_read": 11303, "steps_in_order": 5930, "suggestions_then_steps": 5930}},
+  {"dataset": "whowhen-auto", "id": "69", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "next_speaker_complains": [5, 7]}, "simple": 2, "search": 0, "reading": {"raw_top_to_bottom": 2443, "raw_search_then_read": 11531, "steps_in_order": 1791, "suggestions_then_steps": 383}},
+  {"dataset": "whowhen-auto", "id": "7", "split": "heldout", "steps": 10, "first": [5], "first_any": [5], "hits": {"failed_action": [6, 7], "invented_data": [4, 4], "next_speaker_complains": [1, 3]}, "simple": 7, "search": 7, "reading": {"raw_top_to_bottom": 6917, "raw_search_then_read": 14862, "steps_in_order": 5649, "suggestions_then_steps": 6144}},
+  {"dataset": "whowhen-auto", "id": "70", "split": "heldout", "steps": 6, "first": [0], "first_any": [0], "hits": {"invented_data": [0, 0]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 2799, "raw_search_then_read": 2256, "steps_in_order": 2065, "suggestions_then_steps": 2065}},
+  {"dataset": "whowhen-auto", "id": "71", "split": "dev", "steps": 10, "first": [1], "first_any": [1], "hits": {"next_speaker_complains": [1, 3], "empty_result": [1, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 2813, "raw_search_then_read": 13337, "steps_in_order": 2240, "suggestions_then_steps": 1154}},
+  {"dataset": "whowhen-auto", "id": "72", "split": "dev", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [4, 5], "next_speaker_complains": [4, 6]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 9220, "raw_search_then_read": 14264, "steps_in_order": 7565, "suggestions_then_steps": 7565}},
+  {"dataset": "whowhen-auto", "id": "73", "split": "heldout", "steps": 7, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1], "next_speaker_complains": [3, 5]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 2683, "raw_search_then_read": 10840, "steps_in_order": 1974, "suggestions_then_steps": 472}},
+  {"dataset": "whowhen-auto", "id": "74", "split": "heldout", "steps": 10, "first": [4], "first_any": [4], "hits": {"failed_action": [4, 5], "next_speaker_complains": [7, 8]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 3377, "raw_search_then_read": 11178, "steps_in_order": 2368, "suggestions_then_steps": 433}},
+  {"dataset": "whowhen-auto", "id": "75", "split": "dev", "steps": 7, "first": [1], "first_any": [1], "hits": {"invented_data": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4051, "raw_search_then_read": 13159, "steps_in_order": 3347, "suggestions_then_steps": 1856}},
+  {"dataset": "whowhen-auto", "id": "76", "split": "heldout", "steps": 10, "first": [5], "first_any": [5], "hits": {"failed_action": [5, 6], "next_speaker_complains": [7, 9]}, "simple": 6, "search": 0, "reading": {"raw_top_to_bottom": 6541, "raw_search_then_read": 17330, "steps_in_order": 5230, "suggestions_then_steps": 1382}},
+  {"dataset": "whowhen-auto", "id": "77", "split": "dev", "steps": 10, "first": [0], "first_any": [0], "hits": {"failed_action": [6, 7], "empty_result": [8, 9]}, "simple": 7, "search": 0, "reading": {"raw_top_to_bottom": 2875, "raw_search_then_read": 2543, "steps_in_order": 2344, "suggestions_then_steps": 5882}},
+  {"dataset": "whowhen-auto", "id": "78", "split": "dev", "steps": 10, "first": [9], "first_any": [9], "hits": {"failed_action": [1, 2], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 13295, "raw_search_then_read": 17949, "steps_in_order": 8912, "suggestions_then_steps": 8912}},
+  {"dataset": "whowhen-auto", "id": "79", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [3, 4], "next_speaker_complains": [3, 5], "empty_result": [1, 2]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 3788, "raw_search_then_read": 15033, "steps_in_order": 2866, "suggestions_then_steps": 3344}},
+  {"dataset": "whowhen-auto", "id": "8", "split": "heldout", "steps": 10, "first": [4], "first_any": [4], "hits": {"failed_action": [0, 1], "invented_data": [4, 4], "next_speaker_complains": [4, 6]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 11811, "raw_search_then_read": 10099, "steps_in_order": 10364, "suggestions_then_steps": 2435}},
+  {"dataset": "whowhen-auto", "id": "80", "split": "heldout", "steps": 8, "first": [0], "first_any": [0], "hits": {"failed_action": [0, 1], "next_speaker_complains": [4, 6], "task_drift": [2, 2]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 3960, "raw_search_then_read": 3237, "steps_in_order": 2985, "suggestions_then_steps": 2985}},
+  {"dataset": "whowhen-auto", "id": "81", "split": "heldout", "steps": 9, "first": [5], "first_any": [5], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 4262, "raw_search_then_read": 9224, "steps_in_order": 3069, "suggestions_then_steps": 3069}},
+  {"dataset": "whowhen-auto", "id": "82", "split": "dev", "steps": 7, "first": [4], "first_any": [4], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 7125, "raw_search_then_read": 16569, "steps_in_order": 5788, "suggestions_then_steps": 5788}},
+  {"dataset": "whowhen-auto", "id": "83", "split": "heldout", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [1, 2], "invented_data": [0, 0], "next_speaker_complains": [1, 3]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 9926, "raw_search_then_read": 23665, "steps_in_order": 8317, "suggestions_then_steps": 8317}},
+  {"dataset": "whowhen-auto", "id": "84", "split": "heldout", "steps": 9, "first": [7], "first_any": [7], "hits": {"failed_action": [4, 5], "invented_data": [7, 7], "next_speaker_complains": [4, 6]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 7923, "raw_search_then_read": 10561, "steps_in_order": 6511, "suggestions_then_steps": 1902}},
+  {"dataset": "whowhen-auto", "id": "85", "split": "dev", "steps": 9, "first": [6], "first_any": [6], "hits": {"failed_action": [4, 5], "next_speaker_complains": [6, 7]}, "simple": 5, "search": 0, "reading": {"raw_top_to_bottom": 22311, "raw_search_then_read": 33975, "steps_in_order": 20547, "suggestions_then_steps": 2859}},
+  {"dataset": "whowhen-auto", "id": "86", "split": "dev", "steps": 7, "first": [0], "first_any": [0], "hits": {"failed_action": [0, 1], "next_speaker_complains": [2, 4]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 3477, "raw_search_then_read": 3117, "steps_in_order": 2924, "suggestions_then_steps": 2924}},
+  {"dataset": "whowhen-auto", "id": "87", "split": "heldout", "steps": 9, "first": [1], "first_any": [1], "hits": {"failed_action": [4, 5]}, "simple": 5, "search": 5, "reading": {"raw_top_to_bottom": 3524, "raw_search_then_read": 9011, "steps_in_order": 2704, "suggestions_then_steps": 3903}},
+  {"dataset": "whowhen-auto", "id": "88", "split": "dev", "steps": 10, "first": [0], "first_any": [0], "hits": {"failed_action": [0, 1], "invented_data": [0, 0], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 0, "reading": {"raw_top_to_bottom": 3383, "raw_search_then_read": 3060, "steps_in_order": 2870, "suggestions_then_steps": 2870}},
+  {"dataset": "whowhen-auto", "id": "89", "split": "heldout", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [3, 4], "next_speaker_complains": [3, 5]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 11506, "raw_search_then_read": 23419, "steps_in_order": 10011, "suggestions_then_steps": 10011}},
+  {"dataset": "whowhen-auto", "id": "9", "split": "dev", "steps": 5, "first": [1], "first_any": [1], "hits": {"never_used_tools": [1, 1], "invented_data": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 8062, "raw_search_then_read": 17523, "steps_in_order": 6371, "suggestions_then_steps": 3320}},
+  {"dataset": "whowhen-auto", "id": "90", "split": "heldout", "steps": 10, "first": [5], "first_any": [5], "hits": {"next_speaker_complains": [6, 7]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 9967, "raw_search_then_read": 9967, "steps_in_order": 8538, "suggestions_then_steps": 8696}},
+  {"dataset": "whowhen-auto", "id": "91", "split": "heldout", "steps": 10, "first": [8], "first_any": [8], "hits": {"failed_action": [0, 1], "next_speaker_complains": [0, 2]}, "simple": 1, "search": 1, "reading": {"raw_top_to_bottom": 11346, "raw_search_then_read": 6485, "steps_in_order": 9585, "suggestions_then_steps": 9585}},
+  {"dataset": "whowhen-auto", "id": "92", "split": "heldout", "steps": 10, "first": [0], "first_any": [0], "hits": {"invented_data": [5, 5], "next_speaker_complains": [0, 2], "task_drift": [7, 7]}, "simple": 7, "search": 0, "reading": {"raw_top_to_bottom": 1758, "raw_search_then_read": 1307, "steps_in_order": 1154, "suggestions_then_steps": 2818}},
+  {"dataset": "whowhen-auto", "id": "93", "split": "dev", "steps": 6, "first": [4], "first_any": [4], "hits": {"never_used_tools": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 3902, "raw_search_then_read": 3902, "steps_in_order": 2950, "suggestions_then_steps": 2950}},
+  {"dataset": "whowhen-auto", "id": "94", "split": "dev", "steps": 10, "first": [8], "first_any": [8], "hits": {"invented_data": [4, 4], "next_speaker_complains": [2, 4]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 10371, "raw_search_then_read": 10371, "steps_in_order": 8818, "suggestions_then_steps": 8818}},
+  {"dataset": "whowhen-auto", "id": "95", "split": "dev", "steps": 10, "first": [5], "first_any": [5], "hits": {"failed_action": [1, 2], "next_speaker_complains": [0, 1]}, "simple": 2, "search": 0, "reading": {"raw_top_to_bottom": 8134, "raw_search_then_read": 28739, "steps_in_order": 6731, "suggestions_then_steps": 6731}},
+  {"dataset": "whowhen-auto", "id": "96", "split": "heldout", "steps": 10, "first": [1], "first_any": [1], "hits": {"failed_action": [1, 2], "next_speaker_complains": [1, 3], "empty_result": [3, 4]}, "simple": 2, "search": 2, "reading": {"raw_top_to_bottom": 3596, "raw_search_then_read": 4785, "steps_in_order": 2760, "suggestions_then_steps": 562}},
+  {"dataset": "whowhen-auto", "id": "97", "split": "dev", "steps": 10, "first": [2], "first_any": [2], "hits": {"next_speaker_complains": [2, 4], "empty_result": [2, 3]}, "simple": null, "search": 6, "reading": {"raw_top_to_bottom": 3505, "raw_search_then_read": 4291, "steps_in_order": 2759, "suggestions_then_steps": 957}},
+  {"dataset": "whowhen-auto", "id": "98", "split": "heldout", "steps": 7, "first": [1], "first_any": [1], "hits": {"invented_data": [1, 1]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 11158, "raw_search_then_read": 20975, "steps_in_order": 8493, "suggestions_then_steps": 3311}},
+  {"dataset": "whowhen-auto", "id": "99", "split": "dev", "steps": 7, "first": [2], "first_any": [2], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 7937, "raw_search_then_read": 17192, "steps_in_order": 6868, "suggestions_then_steps": 6868}},
+  {"dataset": "whowhen-hand", "id": "1", "split": "dev", "steps": 28, "first": [11], "first_any": [11], "hits": {"off_target_page": [7, 5]}, "simple": null, "search": 27, "reading": {"raw_top_to_bottom": 15909, "raw_search_then_read": 22288, "steps_in_order": 14065, "suggestions_then_steps": 14065}},
+  {"dataset": "whowhen-hand", "id": "10", "split": "dev", "steps": 43, "first": [8], "first_any": [8], "hits": {"off_target_page": [11, 9]}, "simple": null, "search": 30, "reading": {"raw_top_to_bottom": 15111, "raw_search_then_read": 30371, "steps_in_order": 13755, "suggestions_then_steps": 16526}},
+  {"dataset": "whowhen-hand", "id": "11", "split": "dev", "steps": 129, "first": [23], "first_any": [23], "hits": {"invented_data": [112, 112], "next_speaker_complains": [127, 128], "off_target_page": [7, 5]}, "simple": null, "search": 38, "reading": {"raw_top_to_bottom": 23129, "raw_search_then_read": 42259, "steps_in_order": 19605, "suggestions_then_steps": 21547}},
+  {"dataset": "whowhen-hand", "id": "12", "split": "dev", "steps": 19, "first": [15], "first_any": [15], "hits": {"off_target_page": [7, 5]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 20032, "raw_search_then_read": 20032, "steps_in_order": 17627, "suggestions_then_steps": 17627}},
+  {"dataset": "whowhen-hand", "id": "13", "split": "heldout", "steps": 52, "first": [11], "first_any": [11], "hits": {"off_target_page": [7, 5]}, "simple": null, "search": 34, "reading": {"raw_top_to_bottom": 16119, "raw_search_then_read": 21635, "steps_in_order": 14152, "suggestions_then_steps": 14152}},
+  {"dataset": "whowhen-hand", "id": "14", "split": "heldout", "steps": 31, "first": [13], "first_any": [13], "hits": {"off_target_page": [7, 5], "task_drift": [5, 5]}, "simple": 5, "search": null, "reading": {"raw_top_to_bottom": 51238, "raw_search_then_read": 51238, "steps_in_order": 34479, "suggestions_then_steps": 34479}},
+  {"dataset": "whowhen-hand", "id": "15", "split": "heldout", "steps": 128, "first": [7], "first_any": [7], "hits": {"next_speaker_complains": [124, 127], "off_target_page": [19, 17]}, "simple": null, "search": 38, "reading": {"raw_top_to_bottom": 12507, "raw_search_then_read": 32791, "steps_in_order": 11077, "suggestions_then_steps": 21206}},
+  {"dataset": "whowhen-hand", "id": "16", "split": "heldout", "steps": 20, "first": [14], "first_any": [14], "hits": {"off_target_page": [11, 9]}, "simple": null, "search": 19, "reading": {"raw_top_to_bottom": 20398, "raw_search_then_read": 28842, "steps_in_order": 17931, "suggestions_then_steps": 17931}},
+  {"dataset": "whowhen-hand", "id": "17", "split": "dev", "steps": 36, "first": [7], "first_any": [7], "hits": {"off_target_page": [23, 21]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 12964, "raw_search_then_read": 25019, "steps_in_order": 11512, "suggestions_then_steps": 13480}},
+  {"dataset": "whowhen-hand", "id": "18", "split": "heldout", "steps": 30, "first": [15], "first_any": [15], "hits": {"next_speaker_complains": [24, 29], "off_target_page": [3, 2]}, "simple": null, "search": 22, "reading": {"raw_top_to_bottom": 27681, "raw_search_then_read": 32542, "steps_in_order": 24069, "suggestions_then_steps": 24273}},
+  {"dataset": "whowhen-hand", "id": "19", "split": "dev", "steps": 68, "first": [49], "first_any": [49], "hits": {"next_speaker_complains": [64, 67], "off_target_page": [7, 5]}, "simple": null, "search": 50, "reading": {"raw_top_to_bottom": 66017, "raw_search_then_read": 71574, "steps_in_order": 58724, "suggestions_then_steps": 58839}},
+  {"dataset": "whowhen-hand", "id": "2", "split": "heldout", "steps": 85, "first": [3], "first_any": [3], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 7943, "raw_search_then_read": 24972, "steps_in_order": 7053, "suggestions_then_steps": 2856}},
+  {"dataset": "whowhen-hand", "id": "20", "split": "dev", "steps": 66, "first": [2], "first_any": [2], "hits": {"off_target_page": [3, 2], "task_drift": [18, 18]}, "simple": 18, "search": 31, "reading": {"raw_top_to_bottom": 5534, "raw_search_then_read": 90045, "steps_in_order": 4557, "suggestions_then_steps": 8765}},
+  {"dataset": "whowhen-hand", "id": "21", "split": "dev", "steps": 24, "first": [3], "first_any": [3], "hits": {"off_target_page": [15, 13]}, "simple": null, "search": 23, "reading": {"raw_top_to_bottom": 9221, "raw_search_then_read": 15436, "steps_in_order": 8140, "suggestions_then_steps": 9323}},
+  {"dataset": "whowhen-hand", "id": "22", "split": "dev", "steps": 23, "first": [3], "first_any": [3], "hits": {"off_target_page": [18, 16], "task_drift": [17, 17]}, "simple": 17, "search": 15, "reading": {"raw_top_to_bottom": 9780, "raw_search_then_read": 17084, "steps_in_order": 8704, "suggestions_then_steps": 9149}},
+  {"dataset": "whowhen-hand", "id": "23", "split": "dev", "steps": 73, "first": [7], "first_any": [7], "hits": {"off_target_page": [7, 5]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 12932, "raw_search_then_read": 2900, "steps_in_order": 11289, "suggestions_then_steps": 2537}},
+  {"dataset": "whowhen-hand", "id": "24", "split": "heldout", "steps": 4, "first": [0], "first_any": [0], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 5530, "raw_search_then_read": 6282, "steps_in_order": 4152, "suggestions_then_steps": 4152}},
+  {"dataset": "whowhen-hand", "id": "25", "split": "heldout", "steps": 19, "first": [17], "first_any": [17], "hits": {"next_speaker_complains": [13, 18]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 28602, "raw_search_then_read": 28602, "steps_in_order": 25179, "suggestions_then_steps": 25179}},
+  {"dataset": "whowhen-hand", "id": "26", "split": "heldout", "steps": 32, "first": [31], "first_any": [31], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 32149, "raw_search_then_read": 11303, "steps_in_order": 27207, "suggestions_then_steps": 27207}},
+  {"dataset": "whowhen-hand", "id": "27", "split": "heldout", "steps": 50, "first": [3], "first_any": [3], "hits": {"off_target_page": [11, 9], "task_drift": [18, 18]}, "simple": 18, "search": 1, "reading": {"raw_top_to_bottom": 8314, "raw_search_then_read": 24234, "steps_in_order": 7333, "suggestions_then_steps": 8263}},
+  {"dataset": "whowhen-hand", "id": "28", "split": "dev", "steps": 31, "first": [7], "first_any": [7], "hits": {"off_target_page": [7, 5]}, "simple": null, "search": 11, "reading": {"raw_top_to_bottom": 12925, "raw_search_then_read": 19736, "steps_in_order": 11541, "suggestions_then_steps": 3239}},
+  {"dataset": "whowhen-hand", "id": "29", "split": "dev", "steps": 12, "first": [11], "first_any": [11], "hits": {"off_target_page": [11, 9]}, "simple": null, "search": 1, "reading": {"raw_top_to_bottom": 22712, "raw_search_then_read": 7590, "steps_in_order": 20308, "suggestions_then_steps": 6160}},
+  {"dataset": "whowhen-hand", "id": "3", "split": "dev", "steps": 92, "first": [31], "first_any": [31], "hits": {"next_speaker_complains": [82, 84], "off_target_page": [7, 5]}, "simple": null, "search": 81, "reading": {"raw_top_to_bottom": 41122, "raw_search_then_read": 55034, "steps_in_order": 36511, "suggestions_then_steps": 36706}},
+  {"dataset": "whowhen-hand", "id": "30", "split": "dev", "steps": 120, "first": [81], "first_any": [81], "hits": {"off_target_page": [15, 13], "task_drift": [41, 41]}, "simple": 41, "search": 7, "reading": {"raw_top_to_bottom": 290725, "raw_search_then_read": 327749, "steps_in_order": 266576, "suggestions_then_steps": 266576}},
+  {"dataset": "whowhen-hand", "id": "31", "split": "heldout", "steps": 31, "first": [8], "first_any": [8], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 13878, "raw_search_then_read": 13878, "steps_in_order": 12612, "suggestions_then_steps": 12612}},
+  {"dataset": "whowhen-hand", "id": "32", "split": "heldout", "steps": 11, "first": [5], "first_any": [5], "hits": {"next_speaker_complains": [5, 10]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 10919, "raw_search_then_read": 10919, "steps_in_order": 9785, "suggestions_then_steps": 190}},
+  {"dataset": "whowhen-hand", "id": "33", "split": "dev", "steps": 8, "first": [7], "first_any": [7], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 16852, "raw_search_then_read": 6084, "steps_in_order": 14876, "suggestions_then_steps": 14876}},
+  {"dataset": "whowhen-hand", "id": "34", "split": "dev", "steps": 4, "first": [3], "first_any": [3], "hits": {}, "simple": null, "search": 3, "reading": {"raw_top_to_bottom": 14944, "raw_search_then_read": 9507, "steps_in_order": 13010, "suggestions_then_steps": 13010}},
+  {"dataset": "whowhen-hand", "id": "35", "split": "dev", "steps": 43, "first": [11], "first_any": [11], "hits": {"off_target_page": [23, 21]}, "simple": null, "search": 34, "reading": {"raw_top_to_bottom": 16614, "raw_search_then_read": 28003, "steps_in_order": 14612, "suggestions_then_steps": 15961}},
+  {"dataset": "whowhen-hand", "id": "36", "split": "heldout", "steps": 90, "first": [8], "first_any": [8], "hits": {"next_speaker_complains": [84, 89], "off_target_page": [7, 5]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 34352, "raw_search_then_read": 62363, "steps_in_order": 31860, "suggestions_then_steps": 31919}},
+  {"dataset": "whowhen-hand", "id": "37", "split": "heldout", "steps": 58, "first": [3], "first_any": [3], "hits": {"off_target_page": [3, 2], "task_drift": [36, 36]}, "simple": 36, "search": 7, "reading": {"raw_top_to_bottom": 8104, "raw_search_then_read": 22461, "steps_in_order": 7144, "suggestions_then_steps": 2349}},
+  {"dataset": "whowhen-hand", "id": "38", "split": "dev", "steps": 51, "first": [2], "first_any": [2], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": 30, "reading": {"raw_top_to_bottom": 5690, "raw_search_then_read": 19211, "steps_in_order": 4970, "suggestions_then_steps": 8814}},
+  {"dataset": "whowhen-hand", "id": "39", "split": "heldout", "steps": 48, "first": [29], "first_any": [29], "hits": {"next_speaker_complains": [36, 40], "off_target_page": [7, 5]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 35348, "raw_search_then_read": 49117, "steps_in_order": 31091, "suggestions_then_steps": 31454}},
+  {"dataset": "whowhen-hand", "id": "4", "split": "heldout", "steps": 16, "first": [7], "first_any": [7], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 15133, "raw_search_then_read": 15133, "steps_in_order": 13574, "suggestions_then_steps": 13574}},
+  {"dataset": "whowhen-hand", "id": "40", "split": "heldout", "steps": 16, "first": [15], "first_any": [15], "hits": {"off_target_page": [11, 9]}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 32349, "raw_search_then_read": 21372, "steps_in_order": 27838, "suggestions_then_steps": 27838}},
+  {"dataset": "whowhen-hand", "id": "41", "split": "heldout", "steps": 82, "first": [7], "first_any": [7], "hits": {"off_target_page": [15, 13]}, "simple": null, "search": 1, "reading": {"raw_top_to_bottom": 14873, "raw_search_then_read": 31797, "steps_in_order": 13183, "suggestions_then_steps": 14071}},
+  {"dataset": "whowhen-hand", "id": "42", "split": "heldout", "steps": 31, "first": [28], "first_any": [28], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": 27, "reading": {"raw_top_to_bottom": 47277, "raw_search_then_read": 53509, "steps_in_order": 42045, "suggestions_then_steps": 42045}},
+  {"dataset": "whowhen-hand", "id": "43", "split": "heldout", "steps": 15, "first": [11], "first_any": [11], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 16296, "raw_search_then_read": 16296, "steps_in_order": 14380, "suggestions_then_steps": 14380}},
+  {"dataset": "whowhen-hand", "id": "44", "split": "heldout", "steps": 123, "first": [38], "first_any": [38], "hits": {"next_speaker_complains": [120, 122], "off_target_page": [7, 5]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 37943, "raw_search_then_read": 54955, "steps_in_order": 32576, "suggestions_then_steps": 32745}},
+  {"dataset": "whowhen-hand", "id": "45", "split": "dev", "steps": 20, "first": [19], "first_any": [19], "hits": {}, "simple": null, "search": 11, "reading": {"raw_top_to_bottom": 26349, "raw_search_then_read": 8112, "steps_in_order": 22335, "suggestions_then_steps": 22335}},
+  {"dataset": "whowhen-hand", "id": "46", "split": "dev", "steps": 129, "first": [31], "first_any": [31], "hits": {"next_speaker_complains": [44, 48], "off_target_page": [7, 5]}, "simple": null, "search": 32, "reading": {"raw_top_to_bottom": 40830, "raw_search_then_read": 57067, "steps_in_order": 35836, "suggestions_then_steps": 36205}},
+  {"dataset": "whowhen-hand", "id": "47", "split": "dev", "steps": 66, "first": [50], "first_any": [50], "hits": {"next_speaker_complains": [13, 15], "off_target_page": [11, 9], "task_drift": [14, 14]}, "simple": 14, "search": 15, "reading": {"raw_top_to_bottom": 42199, "raw_search_then_read": 5628, "steps_in_order": 35604, "suggestions_then_steps": 35604}},
+  {"dataset": "whowhen-hand", "id": "48", "split": "dev", "steps": 4, "first": [3], "first_any": [3], "hits": {}, "simple": null, "search": 3, "reading": {"raw_top_to_bottom": 13307, "raw_search_then_read": 8222, "steps_in_order": 11779, "suggestions_then_steps": 11779}},
+  {"dataset": "whowhen-hand", "id": "49", "split": "heldout", "steps": 15, "first": [11], "first_any": [11], "hits": {}, "simple": null, "search": 0, "reading": {"raw_top_to_bottom": 42450, "raw_search_then_read": 72221, "steps_in_order": 39911, "suggestions_then_steps": 39911}},
+  {"dataset": "whowhen-hand", "id": "5", "split": "dev", "steps": 19, "first": [11], "first_any": [11], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 17691, "raw_search_then_read": 17691, "steps_in_order": 15554, "suggestions_then_steps": 15554}},
+  {"dataset": "whowhen-hand", "id": "50", "split": "heldout", "steps": 112, "first": [4], "first_any": [4], "hits": {"off_target_page": [8, 6]}, "simple": null, "search": 28, "reading": {"raw_top_to_bottom": 8857, "raw_search_then_read": 20160, "steps_in_order": 7884, "suggestions_then_steps": 11772}},
+  {"dataset": "whowhen-hand", "id": "51", "split": "dev", "steps": 122, "first": [4], "first_any": [4], "hits": {"next_speaker_complains": [18, 20], "off_target_page": [4, 2], "task_drift": [55, 55]}, "simple": 55, "search": 0, "reading": {"raw_top_to_bottom": 6840, "raw_search_then_read": 3906, "steps_in_order": 5254, "suggestions_then_steps": 473}},
+  {"dataset": "whowhen-hand", "id": "52", "split": "dev", "steps": 20, "first": [3], "first_any": [3], "hits": {"off_target_page": [11, 9]}, "simple": null, "search": 19, "reading": {"raw_top_to_bottom": 7818, "raw_search_then_read": 14477, "steps_in_order": 6973, "suggestions_then_steps": 8790}},
+  {"dataset": "whowhen-hand", "id": "53", "split": "heldout", "steps": 27, "first": [23], "first_any": [23], "hits": {"off_target_page": [7, 5]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 29949, "raw_search_then_read": 30859, "steps_in_order": 26108, "suggestions_then_steps": 26108}},
+  {"dataset": "whowhen-hand", "id": "54", "split": "heldout", "steps": 18, "first": [14], "first_any": [14], "hits": {"off_target_page": [10, 8]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 17950, "raw_search_then_read": 19548, "steps_in_order": 15180, "suggestions_then_steps": 15180}},
+  {"dataset": "whowhen-hand", "id": "55", "split": "dev", "steps": 39, "first": [17], "first_any": [17], "hits": {"next_speaker_complains": [35, 38], "off_target_page": [3, 2]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 24873, "raw_search_then_read": 24873, "steps_in_order": 22288, "suggestions_then_steps": 23440}},
+  {"dataset": "whowhen-hand", "id": "56", "split": "dev", "steps": 128, "first": [3], "first_any": [3], "hits": {"next_speaker_complains": [124, 127], "off_target_page": [10, 8]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 7947, "raw_search_then_read": 25923, "steps_in_order": 7069, "suggestions_then_steps": 8595}},
+  {"dataset": "whowhen-hand", "id": "57", "split": "dev", "steps": 16, "first": [11], "first_any": [11], "hits": {"off_target_page": [11, 9]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 19141, "raw_search_then_read": 19141, "steps_in_order": 17006, "suggestions_then_steps": 3152}},
+  {"dataset": "whowhen-hand", "id": "58", "split": "dev", "steps": 105, "first": [21], "first_any": [21], "hits": {"next_speaker_complains": [40, 42], "off_target_page": [3, 2]}, "simple": null, "search": 1, "reading": {"raw_top_to_bottom": 40393, "raw_search_then_read": 120140, "steps_in_order": 36366, "suggestions_then_steps": 36625}},
+  {"dataset": "whowhen-hand", "id": "6", "split": "dev", "steps": 7, "first": [4], "first_any": [4], "hits": {"next_speaker_complains": [2, 6]}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 9809, "raw_search_then_read": 9809, "steps_in_order": 8804, "suggestions_then_steps": 8804}},
+  {"dataset": "whowhen-hand", "id": "7", "split": "dev", "steps": 24, "first": [7], "first_any": [7], "hits": {"off_target_page": [3, 2]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 19903, "raw_search_then_read": 10101, "steps_in_order": 17794, "suggestions_then_steps": 17794}},
+  {"dataset": "whowhen-hand", "id": "8", "split": "dev", "steps": 128, "first": [7], "first_any": [7], "hits": {"next_speaker_complains": [124, 127], "off_target_page": [7, 5]}, "simple": null, "search": 45, "reading": {"raw_top_to_bottom": 10590, "raw_search_then_read": 30461, "steps_in_order": 9266, "suggestions_then_steps": 1084}},
+  {"dataset": "whowhen-hand", "id": "9", "split": "dev", "steps": 94, "first": [24], "first_any": [24], "hits": {"off_target_page": [10, 8]}, "simple": null, "search": 7, "reading": {"raw_top_to_bottom": 42005, "raw_search_then_read": 60251, "steps_in_order": 37364, "suggestions_then_steps": 37364}},
+  {"dataset": "agentrx-tau", "id": "2", "split": "dev", "steps": 35, "first": [6], "first_any": [6], "hits": {"task_drift": [7, 7]}, "simple": 7, "search": null, "reading": {"raw_top_to_bottom": 11507, "raw_search_then_read": 11507, "steps_in_order": 3720, "suggestions_then_steps": 3970}},
+  {"dataset": "agentrx-tau", "id": "3", "split": "dev", "steps": 36, "first": [6], "first_any": [6], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 11472, "raw_search_then_read": 11472, "steps_in_order": 3720, "suggestions_then_steps": 3720}},
+  {"dataset": "agentrx-tau", "id": "4", "split": "dev", "steps": 55, "first": [14], "first_any": [14], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 13302, "raw_search_then_read": 13302, "steps_in_order": 4535, "suggestions_then_steps": 4535}},
+  {"dataset": "agentrx-tau", "id": "12", "split": "dev", "steps": 26, "first": [18, 19], "first_any": [18, 19], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 11441, "raw_search_then_read": 11441, "steps_in_order": 3176, "suggestions_then_steps": 3176}},
+  {"dataset": "agentrx-tau", "id": "20", "split": "dev", "steps": 76, "first": [19, 20], "first_any": [19, 20], "hits": {"failed_action": [57, 59], "task_drift": [56, 56]}, "simple": 56, "search": 59, "reading": {"raw_top_to_bottom": 16156, "raw_search_then_read": 18269, "steps_in_order": 6710, "suggestions_then_steps": 7036}},
+  {"dataset": "agentrx-tau", "id": "21", "split": "dev", "steps": 45, "first": [], "first_any": [], "hits": {"next_speaker_complains": [14, 17], "task_drift": [27, 27]}, "simple": 27, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "28", "split": "dev", "steps": 42, "first": [33, 34], "first_any": [33, 34], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 23111, "raw_search_then_read": 23111, "steps_in_order": 10889, "suggestions_then_steps": 10889}},
+  {"dataset": "agentrx-tau", "id": "31", "split": "dev", "steps": 42, "first": [30, 31], "first_any": [30, 31], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 17265, "raw_search_then_read": 17265, "steps_in_order": 5926, "suggestions_then_steps": 5926}},
+  {"dataset": "agentrx-tau", "id": "32", "split": "dev", "steps": 40, "first": [10], "first_any": [10], "hits": {"next_speaker_complains": [10, 11], "task_drift": [15, 15]}, "simple": 15, "search": null, "reading": {"raw_top_to_bottom": 9781, "raw_search_then_read": 9781, "steps_in_order": 1639, "suggestions_then_steps": 112}},
+  {"dataset": "agentrx-tau", "id": "34", "split": "dev", "steps": 32, "first": [15, 16], "first_any": [15, 16], "hits": {"failed_action": [1, 3], "next_speaker_complains": [15, 18]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 11664, "raw_search_then_read": 13268, "steps_in_order": 3008, "suggestions_then_steps": 0}},
+  {"dataset": "agentrx-tau", "id": "38", "split": "dev", "steps": 50, "first": [41, 42], "first_any": [41, 42], "hits": {"failed_action": [2, 4]}, "simple": 4, "search": 4, "reading": {"raw_top_to_bottom": 24013, "raw_search_then_read": 24560, "steps_in_order": 12908, "suggestions_then_steps": 12908}},
+  {"dataset": "agentrx-tau", "id": "39", "split": "dev", "steps": 22, "first": [13], "first_any": [13], "hits": {"failed_action": [1, 3], "invented_data": [12, 12], "task_drift": [20, 20]}, "simple": 3, "search": 3, "reading": {"raw_top_to_bottom": 10967, "raw_search_then_read": 11053, "steps_in_order": 1876, "suggestions_then_steps": 2056}},
+  {"dataset": "agentrx-tau", "id": "41", "split": "dev", "steps": 27, "first": [17, 18], "first_any": [17, 18], "hits": {"failed_action": [20, 22], "next_speaker_complains": [20, 23]}, "simple": 22, "search": 22, "reading": {"raw_top_to_bottom": 15754, "raw_search_then_read": 15863, "steps_in_order": 6660, "suggestions_then_steps": 6660}},
+  {"dataset": "agentrx-tau", "id": "47", "split": "heldout", "steps": 21, "first": [18, 19], "first_any": [18, 19], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 13265, "raw_search_then_read": 13265, "steps_in_order": 4244, "suggestions_then_steps": 4244}},
+  {"dataset": "agentrx-tau", "id": "55", "split": "dev", "steps": 44, "first": [], "first_any": [], "hits": {"failed_action": [1, 3], "retry_loop": [4, 2]}, "simple": 3, "search": 3, "reading": null},
+  {"dataset": "agentrx-tau", "id": "59", "split": "dev", "steps": 22, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "63", "split": "dev", "steps": 31, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "71", "split": "heldout", "steps": 33, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "72", "split": "heldout", "steps": 27, "first": [21, 22], "first_any": [21, 22], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 15101, "raw_search_then_read": 15101, "steps_in_order": 7305, "suggestions_then_steps": 7305}},
+  {"dataset": "agentrx-tau", "id": "74", "split": "dev", "steps": 26, "first": [17, 18], "first_any": [17, 18], "hits": {"failed_action": [17, 19], "next_speaker_complains": [17, 20]}, "simple": 19, "search": 19, "reading": {"raw_top_to_bottom": 15946, "raw_search_then_read": 16058, "steps_in_order": 6731, "suggestions_then_steps": 0}},
+  {"dataset": "agentrx-tau", "id": "79", "split": "dev", "steps": 26, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "80", "split": "dev", "steps": 22, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "82", "split": "heldout", "steps": 29, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "87", "split": "heldout", "steps": 40, "first": [39], "first_any": [39], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 22841, "raw_search_then_read": 22841, "steps_in_order": 8900, "suggestions_then_steps": 8900}},
+  {"dataset": "agentrx-tau", "id": "91", "split": "heldout", "steps": 35, "first": [], "first_any": [], "hits": {}, "simple": null, "search": null, "reading": null},
+  {"dataset": "agentrx-tau", "id": "98", "split": "dev", "steps": 38, "first": [21, 22], "first_any": [21, 22], "hits": {"failed_action": [14, 16], "task_drift": [28, 28]}, "simple": 16, "search": 16, "reading": {"raw_top_to_bottom": 15366, "raw_search_then_read": 15697, "steps_in_order": 6149, "suggestions_then_steps": 6441}},
+  {"dataset": "agentrx-tau", "id": "99", "split": "dev", "steps": 48, "first": [36, 37], "first_any": [36, 37], "hits": {"task_drift": [28, 28]}, "simple": 28, "search": null, "reading": {"raw_top_to_bottom": 28941, "raw_search_then_read": 28941, "steps_in_order": 15476, "suggestions_then_steps": 15476}},
+  {"dataset": "agentrx-tau", "id": "104", "split": "dev", "steps": 52, "first": [51], "first_any": [51], "hits": {}, "simple": null, "search": null, "reading": {"raw_top_to_bottom": 33403, "raw_search_then_read": 33403, "steps_in_order": 16291, "suggestions_then_steps": 16291}},
+  {"dataset": "agentrx-tau", "id": "105", "split": "dev", "steps": 49, "first": [44, 45], "first_any": [44, 45], "hits": {"failed_action": [44, 46], "next_speaker_complains": [44, 47], "task_drift": [32, 32]}, "simple": 32, "search": 46, "reading": {"raw_top_to_bottom": 29892, "raw_search_then_read": 30001, "steps_in_order": 14900, "suggestions_then_steps": 0}}
+ ]
+}
