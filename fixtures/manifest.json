@@ -1,0 +1,213 @@
+{
+ "generator": "fixtures/generate.py",
+ "seed": 20261225,
+ "runs": [
+  {
+   "file": "01-clean-jsonl.jsonl",
+   "format": "jsonl",
+   "task": "Fix the stale cache bug in search/cache.py: invalidate the query cache when a document is updated, and add a regression test in tests/test_cache.py.",
+   "step_count": 50,
+   "planted": null,
+   "all_findings": [],
+   "notes": "control run with no planted failure"
+  },
+  {
+   "file": "02-first-error-otel.json",
+   "format": "otel",
+   "task": "Add a retry with exponential backoff to the payment webhook handler in billing/webhooks.py and cover the retry path with tests in tests/test_webhooks.py.",
+   "step_count": 62,
+   "planted": {
+    "heuristic": "first_error",
+    "step_index": 32
+   },
+   "all_findings": [
+    {
+     "heuristic": "first_error",
+     "step_index": 32,
+     "reason": "tool_result `read_file` failed: FileNotFoundError: billing/webhooks_v2.py",
+     "end_index": null,
+     "related": null
+    }
+   ],
+   "notes": "tool result with status error, acknowledged by the model afterwards"
+  },
+  {
+   "file": "03-first-error-jsonl.jsonl",
+   "format": "jsonl",
+   "task": "Implement CSV export for the orders report in reports/export.py, including the discount column, and document the endpoint in docs/api.md.",
+   "step_count": 54,
+   "planted": {
+    "heuristic": "first_error",
+    "step_index": 29
+   },
+   "all_findings": [
+    {
+     "heuristic": "first_error",
+     "step_index": 29,
+     "reason": "tool_result `read_file` failed: FileNotFoundError: reports/export_v2.py",
+     "end_index": null,
+     "related": null
+    }
+   ],
+   "notes": "tool result with status error, acknowledged by the model afterwards"
+  },
+  {
+   "file": "04-first-error-langsmith.json",
+   "format": "langsmith",
+   "task": "Write the Alembic migration that adds the archived_at column to the invoices table and update the Invoice model in billing/models.py.",
+   "step_count": 53,
+   "planted": {
+    "heuristic": "first_error",
+    "step_index": 23
+   },
+   "all_findings": [
+    {
+     "heuristic": "first_error",
+     "step_index": 23,
+     "reason": "tool_result `read_file` failed: FileNotFoundError: tests/test_models_v2.py",
+     "end_index": null,
+     "related": null
+    }
+   ],
+   "notes": "tool result with status error, acknowledged by the model afterwards"
+  },
+  {
+   "file": "05-retry-loop-jsonl.jsonl",
+   "format": "jsonl",
+   "task": "Add a retry with exponential backoff to the payment webhook handler in billing/webhooks.py and cover the retry path with tests in tests/test_webhooks.py.",
+   "step_count": 57,
+   "planted": {
+    "heuristic": "retry_loop",
+    "step_index": 37
+   },
+   "all_findings": [
+    {
+     "heuristic": "retry_loop",
+     "step_index": 37,
+     "reason": "`run_tests` called 4 times in a row with identical arguments (steps 37, 40, 43, 46)",
+     "end_index": 46,
+     "related": [
+      37,
+      40,
+      43,
+      46
+     ]
+    }
+   ],
+   "notes": "run_tests called four times in a row with identical arguments"
+  },
+  {
+   "file": "06-retry-loop-anthropic_messages.json",
+   "format": "anthropic_messages",
+   "task": "Fix the stale cache bug in search/cache.py: invalidate the query cache when a document is updated, and add a regression test in tests/test_cache.py.",
+   "step_count": 48,
+   "planted": {
+    "heuristic": "retry_loop",
+    "step_index": 28
+   },
+   "all_findings": [
+    {
+     "heuristic": "retry_loop",
+     "step_index": 28,
+     "reason": "`run_tests` called 4 times in a row with identical arguments (steps 28, 31, 34, 37)",
+     "end_index": 37,
+     "related": [
+      28,
+      31,
+      34,
+      37
+     ]
+    }
+   ],
+   "notes": "run_tests called four times in a row with identical arguments"
+  },
+  {
+   "file": "07-ignored-result-jsonl.jsonl",
+   "format": "jsonl",
+   "task": "Write the Alembic migration that adds the archived_at column to the invoices table and update the Invoice model in billing/models.py.",
+   "step_count": 56,
+   "planted": {
+    "heuristic": "ignored_result",
+    "step_index": 32
+   },
+   "all_findings": [
+    {
+     "heuristic": "ignored_result",
+     "step_index": 32,
+     "reason": "`read_file` returned an error at step 32 and the model output at step 33 does not mention it",
+     "end_index": null,
+     "related": [
+      33
+     ]
+    }
+   ],
+   "notes": "tool returns an error as plain text with status ok; the next model output ignores it"
+  },
+  {
+   "file": "08-ignored-result-otel.json",
+   "format": "otel",
+   "task": "Implement CSV export for the orders report in reports/export.py, including the discount column, and document the endpoint in docs/api.md.",
+   "step_count": 50,
+   "planted": {
+    "heuristic": "ignored_result",
+    "step_index": 23
+   },
+   "all_findings": [
+    {
+     "heuristic": "ignored_result",
+     "step_index": 23,
+     "reason": "`read_file` returned an error at step 23 and the model output at step 24 does not mention it",
+     "end_index": null,
+     "related": [
+      24
+     ]
+    }
+   ],
+   "notes": "tool returns an error as plain text with status ok; the next model output ignores it"
+  },
+  {
+   "file": "09-task-drift-jsonl.jsonl",
+   "format": "jsonl",
+   "task": "Add a retry with exponential backoff to the payment webhook handler in billing/webhooks.py and cover the retry path with tests in tests/test_webhooks.py.",
+   "step_count": 35,
+   "planted": {
+    "heuristic": "task_drift",
+    "step_index": 24
+   },
+   "all_findings": [
+    {
+     "heuristic": "task_drift",
+     "step_index": 24,
+     "reason": "model outputs at steps 24 and 27 share no words with the task (they talk about: config, linter, makefile, pinning, pre-commit)",
+     "end_index": null,
+     "related": [
+      27
+     ]
+    }
+   ],
+   "notes": "model outputs stop mentioning the task and work on unrelated files"
+  },
+  {
+   "file": "10-task-drift-langsmith.json",
+   "format": "langsmith",
+   "task": "Fix the stale cache bug in search/cache.py: invalidate the query cache when a document is updated, and add a regression test in tests/test_cache.py.",
+   "step_count": 38,
+   "planted": {
+    "heuristic": "task_drift",
+    "step_index": 27
+   },
+   "all_findings": [
+    {
+     "heuristic": "task_drift",
+     "step_index": 27,
+     "reason": "model outputs at steps 27 and 30 share no words with the task (they talk about: config, linter, makefile, pinning, pre-commit)",
+     "end_index": null,
+     "related": [
+      30
+     ]
+    }
+   ],
+   "notes": "model outputs stop mentioning the task and work on unrelated files"
+  }
+ ]
+}
