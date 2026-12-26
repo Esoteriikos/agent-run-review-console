@@ -47,6 +47,36 @@ test("every sample run leads to the step the manifest names", async ({ page }) =
   }
 });
 
+test("a run of 30,000 steps opens, jumps and compares", async ({ page, request }) => {
+  const upload = async (changed: number) => {
+    const lines = [JSON.stringify({ run: { id: `long-${changed}`, task: "Rename the settings module" } })];
+    for (let n = 0; n < 10_000; n++) {
+      const failed = n === 8_000 ? { status: "error", error: "FileNotFoundError: settings.py" } : {};
+      lines.push(JSON.stringify({ kind: "model_call", name: "m", output: `Rename the settings module, part ${n}` }));
+      lines.push(JSON.stringify({ kind: "tool_call", name: "edit", input: { path: `${n}.py` } }));
+      lines.push(JSON.stringify({ kind: "tool_result", name: "edit", output: n === changed ? "nothing to do" : `edited part ${n}`, ...failed }));
+    }
+    const res = await request.post("/api/runs", { data: Buffer.from(lines.join("\n")), params: { name: `long-${changed}` } });
+    expect(res.status()).toBe(201);
+  };
+  await upload(-1);
+  await upload(5_000);
+
+  await page.goto("/#/runs/long--1");
+  await page.getByTestId("jump-button").click();
+  await expect(page.getByTestId("inspector")).toContainText("Step 24000:");
+  await expect(page.locator("#step-row-24000")).toBeInViewport();
+  expect(await page.locator("*").count()).toBeLessThan(15_000);
+  // Rows are placed by number, so their real height has to be the one the list counts with.
+  expect((await page.locator("#step-row-24000").boundingBox())!.height).toBe(36);
+
+  await page.goto("/#/compare/long--1/long-5000");
+  await expect(page.getByTestId("compare-summary")).toContainText("same 29999");
+  await page.getByTestId("first-difference").click();
+  await expect(page.locator("#pair-15002")).toBeInViewport();
+  expect((await page.locator("#pair-15002").boundingBox())!.height).toBe(56);
+});
+
 test("compare two runs side by side", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("select 01-clean-jsonl for comparison").check();

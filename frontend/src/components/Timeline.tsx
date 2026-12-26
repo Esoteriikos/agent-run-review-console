@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { Finding, Step, StepKind } from "../api";
+import type { Finding, StepKind, StepOutline } from "../api";
 import { ruleLabel } from "../api";
 import { fmtDuration, fmtTokens } from "../format";
 
@@ -11,8 +11,47 @@ const LANE_LABEL: Record<StepKind, string> = {
   error: "error",
 };
 
+/** With more steps than this, bars that start in the same pixel of a lane are drawn as one. */
+export const MERGE_ABOVE = 1000;
+
+/** One drawn bar: the steps it stands for, and the one a click selects. */
+interface Bar {
+  steps: StepOutline[];
+  target: StepOutline;
+  end: number;
+}
+
+function toBars(steps: StepOutline[], pixel: (t: number) => number): Bar[] {
+  const bars = new Map<string | number, Bar>();
+  for (const s of steps) {
+    const key = steps.length > MERGE_ABOVE ? `${s.kind} ${Math.floor(pixel(s.started_at))}` : s.index;
+    const bar = bars.get(key);
+    if (!bar) {
+      bars.set(key, { steps: [s], target: s, end: s.ended_at });
+      continue;
+    }
+    bar.steps.push(s);
+    bar.end = Math.max(bar.end, s.ended_at);
+    if (s.status === "error" && bar.target.status !== "error") bar.target = s;
+  }
+  return [...bars.values()];
+}
+
+function describe({ steps, target: s }: Bar): string {
+  if (steps.length > 1) {
+    const errors = steps.filter((x) => x.status === "error").length;
+    return `${steps.length} steps, #${steps[0].index} to #${steps[steps.length - 1].index}${
+      errors ? `\n${errors} with an error, first #${s.index}` : ""
+    }`;
+  }
+  const tokens = s.tokens_in + s.tokens_out;
+  return `#${s.index} ${s.kind} ${s.name}\n${fmtDuration(s.duration_ms)}${
+    tokens ? `, ${s.tokens_in} in / ${s.tokens_out} out tokens` : ""
+  }${s.status === "error" ? "\nerror" : ""}`;
+}
+
 export interface TimelineProps {
-  steps: Step[];
+  steps: StepOutline[];
   selected: number | null;
   onSelect: (index: number) => void;
   findings?: Finding[];
@@ -24,10 +63,17 @@ export default function Timeline({ steps, selected, onSelect, findings = [], wid
   const left = 78;
   const top = 32;
   const height = top + LANES.length * laneH + 28;
-  const t0 = useMemo(() => Math.min(...steps.map((s) => s.started_at)), [steps]);
-  const t1 = useMemo(() => Math.max(...steps.map((s) => s.ended_at)), [steps]);
+  // Not Math.min(...steps): a call takes a limited number of arguments.
+  const [t0, t1] = useMemo(
+    () => steps.reduce(([a, b], s) => [Math.min(a, s.started_at), Math.max(b, s.ended_at)], [Infinity, -Infinity]),
+    [steps],
+  );
   const span = Math.max(1, t1 - t0);
   const x = (t: number) => left + ((t - t0) / span) * (width - left - 8);
+  const bars = useMemo(
+    () => toBars(steps, (t) => ((t - t0) / span) * (width - left - 8)),
+    [steps, t0, span, width, left],
+  );
   const ticks = useMemo(() => {
     const n = 6;
     return Array.from({ length: n + 1 }, (_, i) => t0 + (span * i) / n);
@@ -61,26 +107,30 @@ export default function Timeline({ steps, selected, onSelect, findings = [], wid
           </text>
         </g>
       ))}
-      {steps.map((s) => {
+      {bars.map((bar) => {
+        const s = bar.target;
         const lane = LANES.indexOf(s.kind);
-        const x0 = x(s.started_at);
-        const w = Math.max(3, x(s.ended_at) - x0);
+        const x0 = x(bar.steps[0].started_at);
+        const w = Math.max(bar.steps.length > 1 ? 1 : 3, x(bar.end) - x0);
         const y = top + lane * laneH + 4;
         const tokens = s.tokens_in + s.tokens_out;
-        const cls = `step kind-${s.kind} status-${s.status}${selected === s.index ? " selected" : ""}`;
+        const isSelected = bar.steps.some((b) => b.index === selected);
         return (
           <g key={s.index} onClick={() => onSelect(s.index)} data-testid={`step-${s.index}`}>
-            <rect className={cls} x={x0} y={y} width={w} height={laneH - 8} rx={2} />
-            {s.kind === "model_call" && tokens > 0 && w >= 18 && (
+            <rect
+              className={`step kind-${s.kind} status-${s.status}${isSelected ? " selected" : ""}`}
+              x={x0}
+              y={y}
+              width={w}
+              height={laneH - 8}
+              rx={w > 4 ? 2 : 0}
+            />
+            {s.kind === "model_call" && bar.steps.length === 1 && tokens > 0 && w >= 18 && (
               <text className="tokens" x={x0 + w / 2} y={y - 2} textAnchor="middle">
                 {fmtTokens(tokens)}
               </text>
             )}
-            <title>
-              {`#${s.index} ${s.kind} ${s.name}\n${fmtDuration(s.duration_ms)}${
-                tokens ? `, ${s.tokens_in} in / ${s.tokens_out} out tokens` : ""
-              }${s.status === "error" ? "\nerror" : ""}`}
-            </title>
+            <title>{describe(bar)}</title>
           </g>
         );
       })}

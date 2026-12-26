@@ -64,8 +64,8 @@ def main(argv: list[str] | None = None) -> int:
     for f in args.files:
         path = Path(f)
         try:
-            run = ingest.load(path.read_text(encoding="utf-8"), fmt=args.format, name=path.stem)
-        except (OSError, ValueError, KeyError, TypeError) as e:
+            run = ingest.load(path.read_text(encoding="utf-8-sig"), fmt=args.format, name=path.stem)
+        except (OSError, ValueError) as e:
             print(f"{f}: {e}", file=sys.stderr)
             rc = 1
             continue

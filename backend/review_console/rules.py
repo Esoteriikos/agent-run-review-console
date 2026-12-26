@@ -14,6 +14,7 @@ because the question is where the run went wrong first. The weights come from
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from bisect import bisect_right
@@ -269,7 +270,7 @@ def retry_loop(t: Trace) -> Iterator[Hit]:
             continue
         loop = [s for s, _ in calls[first:n]]
         first = n
-        after = t.steps[loop[0].index + 1 :][:1] if loop else []
+        after = t.steps[loop[0].index + 1 : loop[0].index + 2] if loop else []
         failed = any(s.kind == "tool_result" and is_error_result(s) for s in after)
         if len(loop) >= 3 or (len(loop) == 2 and failed):
             yield Hit(
@@ -371,6 +372,13 @@ WEIGHTS: dict[str, float] = json.loads(
     Path(__file__).with_name("rule_weights.json").read_text(encoding="utf-8")
 )["weights"]
 LATER = 0.9
+# Changes when the rules, their words or their weights do. Stored findings carry it.
+FINGERPRINT = hashlib.sha256(
+    b"".join(
+        Path(__file__).with_name(n).read_bytes().replace(b"\r\n", b"\n")
+        for n in ("rules.py", "words.py", "rule_weights.json")
+    )
+).hexdigest()[:16]
 
 
 def first_hits(run: Run) -> tuple[Trace, dict[str, Hit]]:

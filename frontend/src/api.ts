@@ -6,7 +6,8 @@ export interface FileChange {
   after: string | null;
 }
 
-export interface Step {
+/** What the timeline and the step list draw. */
+export interface StepOutline {
   index: number;
   kind: StepKind;
   name: string;
@@ -14,10 +15,13 @@ export interface Step {
   ended_at: number;
   duration_ms: number;
   status: "ok" | "error";
-  input: unknown;
-  output: unknown;
   tokens_in: number;
   tokens_out: number;
+}
+
+export interface Step extends StepOutline {
+  input: unknown;
+  output: unknown;
   error: string | null;
   files: FileChange[];
   attributes: Record<string, unknown>;
@@ -56,7 +60,7 @@ export interface RunSummary {
 }
 
 export interface Run extends RunSummary {
-  steps: Step[];
+  steps: StepOutline[];
   failures: Failures;
   metadata: Record<string, unknown>;
 }
@@ -114,6 +118,8 @@ async function json<T>(res: Response): Promise<T> {
 export const api = {
   listRuns: () => fetch("/api/runs").then((r) => json<RunSummary[]>(r)),
   getRun: (id: string) => fetch(`/api/runs/${encodeURIComponent(id)}`).then((r) => json<Run>(r)),
+  getStep: (id: string, index: number) =>
+    fetch(`/api/runs/${encodeURIComponent(id)}/steps/${index}`).then((r) => json<Step>(r)),
   compare: (a: string, b: string) =>
     fetch(`/api/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`).then((r) =>
       json<Comparison>(r),
