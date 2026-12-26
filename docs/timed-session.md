@@ -51,10 +51,15 @@ unfinished session writes nothing.
 
 ## Afterwards
 
-1. Copy the two medians each reader's script prints into the README table
-   "Seconds for a person to find the step", with the number of right answers.
+1. Copy the two medians each reader's script prints, and the number of right
+   answers, into this table:
+
+   | Reader | Raw file | Console |
+   |---|---|---|
+   | A | | |
+   | B | | |
+
 2. Commit both JSON files. They hold no names, only the letter.
-3. Remove the open line for this session from `PLAN.md` under `## Status`.
 
 Nine runs and two people show whether the difference is large. They do not
 support a precise figure, so report the medians and every single time, not a
