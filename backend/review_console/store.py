@@ -117,7 +117,8 @@ class Store:
         with self.lock:
             rows = self.conn.execute(
                 """SELECT id, name, task, source_format, created_at, step_count, started_at,
-                   ended_at, tokens_in, tokens_out, error_count FROM runs ORDER BY created_at DESC, id"""
+                   ended_at, tokens_in, tokens_out, error_count
+                   FROM runs ORDER BY created_at DESC, id"""
             ).fetchall()
         out = []
         for r in rows:
