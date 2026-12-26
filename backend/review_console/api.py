@@ -18,7 +18,7 @@ from .store import Store
 
 UPLOAD_FILE = File(None)
 
-FIXTURE_DIR_DEFAULT = Path(__file__).resolve().parents[2] / "fixtures" / "runs"
+FIXTURE_DIR_DEFAULT = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "runs"
 STATIC_DIR_DEFAULT = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
 
