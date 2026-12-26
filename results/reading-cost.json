@@ -1,0 +1,136 @@
+{
+ "command": "uv run --project backend python study/reading_cost.py",
+ "data": "tests/fixtures/runs, written by tests/fixtures/generate.py",
+ "unit": "characters read until the evidence for the first bad step has been seen",
+ "median_by_kind": {
+  "first_error": {
+   "runs": 3,
+   "search_finds_step": 3,
+   "top_to_bottom_chars": 12758,
+   "search_then_read_chars": 1819,
+   "console_chars": 116
+  },
+  "retry_loop": {
+   "runs": 2,
+   "search_finds_step": 0,
+   "top_to_bottom_chars": 12255,
+   "search_then_read_chars": 12255,
+   "console_chars": 314
+  },
+  "ignored_result": {
+   "runs": 2,
+   "search_finds_step": 2,
+   "top_to_bottom_chars": 18634,
+   "search_then_read_chars": 1778,
+   "console_chars": 420
+  },
+  "task_drift": {
+   "runs": 2,
+   "search_finds_step": 0,
+   "top_to_bottom_chars": 12321,
+   "search_then_read_chars": 12321,
+   "console_chars": 500
+  }
+ },
+ "runs": [
+  {
+   "file": "02-first-error-otel.json",
+   "heuristic": "first_error",
+   "step_index": 32,
+   "raw_file_chars": 67064,
+   "top_to_bottom_chars": 35835,
+   "search_then_read_chars": 3194,
+   "search_finds_step": true,
+   "rounds_visited_by_search": 1,
+   "console_chars": 189
+  },
+  {
+   "file": "03-first-error-jsonl.jsonl",
+   "heuristic": "first_error",
+   "step_index": 29,
+   "raw_file_chars": 13579,
+   "top_to_bottom_chars": 7650,
+   "search_then_read_chars": 1819,
+   "search_finds_step": true,
+   "rounds_visited_by_search": 2,
+   "console_chars": 110
+  },
+  {
+   "file": "04-first-error-langsmith.json",
+   "heuristic": "first_error",
+   "step_index": 23,
+   "raw_file_chars": 28393,
+   "top_to_bottom_chars": 12758,
+   "search_then_read_chars": 1326,
+   "search_finds_step": true,
+   "rounds_visited_by_search": 1,
+   "console_chars": 116
+  },
+  {
+   "file": "05-retry-loop-jsonl.jsonl",
+   "heuristic": "retry_loop",
+   "step_index": 37,
+   "raw_file_chars": 14391,
+   "top_to_bottom_chars": 11567,
+   "search_then_read_chars": 11567,
+   "search_finds_step": false,
+   "rounds_visited_by_search": 0,
+   "console_chars": 323
+  },
+  {
+   "file": "06-retry-loop-anthropic_messages.json",
+   "heuristic": "retry_loop",
+   "step_index": 28,
+   "raw_file_chars": 16387,
+   "top_to_bottom_chars": 12943,
+   "search_then_read_chars": 12943,
+   "search_finds_step": false,
+   "rounds_visited_by_search": 0,
+   "console_chars": 305
+  },
+  {
+   "file": "07-ignored-result-jsonl.jsonl",
+   "heuristic": "ignored_result",
+   "step_index": 32,
+   "raw_file_chars": 13471,
+   "top_to_bottom_chars": 8337,
+   "search_then_read_chars": 595,
+   "search_finds_step": true,
+   "rounds_visited_by_search": 1,
+   "console_chars": 300
+  },
+  {
+   "file": "08-ignored-result-otel.json",
+   "heuristic": "ignored_result",
+   "step_index": 23,
+   "raw_file_chars": 53830,
+   "top_to_bottom_chars": 28932,
+   "search_then_read_chars": 2962,
+   "search_finds_step": true,
+   "rounds_visited_by_search": 1,
+   "console_chars": 540
+  },
+  {
+   "file": "09-task-drift-jsonl.jsonl",
+   "heuristic": "task_drift",
+   "step_index": 24,
+   "raw_file_chars": 8515,
+   "top_to_bottom_chars": 7403,
+   "search_then_read_chars": 7403,
+   "search_finds_step": false,
+   "rounds_visited_by_search": 0,
+   "console_chars": 392
+  },
+  {
+   "file": "10-task-drift-langsmith.json",
+   "heuristic": "task_drift",
+   "step_index": 27,
+   "raw_file_chars": 20175,
+   "top_to_bottom_chars": 17239,
+   "search_then_read_chars": 17239,
+   "search_finds_step": false,
+   "rounds_visited_by_search": 0,
+   "console_chars": 608
+  }
+ ]
+}

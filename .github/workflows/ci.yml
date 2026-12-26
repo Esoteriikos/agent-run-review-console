@@ -30,7 +30,7 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --locked
-      - run: uv run ruff check . ../tests/fixtures/generate.py --config pyproject.toml
+      - run: uv run ruff check . ../study ../tests/fixtures/generate.py --config pyproject.toml
       - run: uv run ruff format --check .
       - run: uv run pytest -q
 
