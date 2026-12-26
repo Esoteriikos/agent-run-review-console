@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api } from "../api";
 import { navigate } from "../routes";
 
-const FORMATS = ["auto", "jsonl", "otel", "langsmith", "anthropic_messages", "internal"];
+const FORMATS = ["auto", "jsonl", "otel", "langsmith", "anthropic_messages", "openai_messages", "agent_chat", "internal"];
 
 export default function Upload({ onDone }: { onDone?: () => void }) {
   const [format, setFormat] = useState("auto");
