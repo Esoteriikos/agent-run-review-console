@@ -1,5 +1,7 @@
+from concurrent.futures import ThreadPoolExecutor
+
 from review_console.store import Store
-from tests.conftest import load_fixture
+from tests.conftest import fixture_names, load_fixture
 
 
 def test_put_get_list_delete(tmp_path):
@@ -38,3 +40,22 @@ def test_store_persists_across_connections(tmp_path):
     s2 = Store(path)
     assert s2.count() == 1
     s2.close()
+
+
+def test_concurrent_reads_each_get_their_own_run(tmp_path):
+    # The comparison page asks for two runs and their alignment at the same time.
+    store = Store(tmp_path / "db.sqlite")
+    ids = []
+    for name in fixture_names():
+        run = load_fixture(name)
+        store.put(run)
+        ids.append(run.id)
+    wanted = ids * 300
+
+    def read(run_id: str) -> str | None:
+        run = store.get(run_id)
+        return run.id if run else None
+
+    with ThreadPoolExecutor(8) as pool:
+        assert list(pool.map(read, wanted)) == wanted
+    store.close()

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -40,19 +42,26 @@ CREATE TABLE IF NOT EXISTS steps (
 
 
 class Store:
+    """One connection shared by all request threads, so every use of it holds the lock.
+
+    Without the lock, two threads running the same statement can read each other's rows.
+    """
+
     def __init__(self, path: str | Path = ":memory:") -> None:
         self.path = str(path)
+        self.lock = threading.RLock()
         self.conn = sqlite3.connect(self.path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
 
     def close(self) -> None:
-        self.conn.close()
+        with self.lock:
+            self.conn.close()
 
     def put(self, run: Run) -> None:
         s = run.summary()
-        with self.conn:
+        with self.lock, self.conn:
             self.conn.execute("DELETE FROM runs WHERE id = ?", (run.id,))
             self.conn.execute(
                 """INSERT INTO runs (id, name, task, source_format, created_at, step_count,
@@ -93,23 +102,24 @@ class Store:
             )
 
     def get(self, run_id: str) -> Run | None:
-        row = self.conn.execute("SELECT json FROM runs WHERE id = ?", (run_id,)).fetchone()
+        with self.lock:
+            row = self.conn.execute("SELECT json FROM runs WHERE id = ?", (run_id,)).fetchone()
         if row is None:
             return None
-        import json
-
         return Run.from_dict(json.loads(row["json"]))
 
     def delete(self, run_id: str) -> bool:
-        with self.conn:
+        with self.lock, self.conn:
             cur = self.conn.execute("DELETE FROM runs WHERE id = ?", (run_id,))
         return cur.rowcount > 0
 
     def list(self) -> list[dict[str, Any]]:
-        rows = self.conn.execute(
-            """SELECT id, name, task, source_format, created_at, step_count, started_at, ended_at,
-               tokens_in, tokens_out, error_count FROM runs ORDER BY created_at DESC, id"""
-        ).fetchall()
+        with self.lock:
+            rows = self.conn.execute(
+                """SELECT id, name, task, source_format, created_at, step_count, started_at,
+                   ended_at, tokens_in, tokens_out, error_count
+                   FROM runs ORDER BY created_at DESC, id"""
+            ).fetchall()
         out = []
         for r in rows:
             d = dict(r)
@@ -118,4 +128,5 @@ class Store:
         return out
 
     def count(self) -> int:
-        return int(self.conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0])
+        with self.lock:
+            return int(self.conn.execute("SELECT COUNT(*) FROM runs").fetchone()[0])
