@@ -1,0 +1,36 @@
+// @vitest-environment jsdom
+import { fireEvent, render, screen } from "@testing-library/react";
+import Timeline from "./Timeline";
+import sample from "../../test/run-07.json";
+import type { Run } from "../api";
+
+const run = sample as unknown as Run;
+
+describe("Timeline", () => {
+  it("draws one bar per step and marks findings", () => {
+    const onSelect = vi.fn();
+    const { container } = render(
+      <Timeline steps={run.steps} selected={null} onSelect={onSelect} findings={run.failures.findings} />,
+    );
+    expect(container.querySelectorAll("rect.step")).toHaveLength(run.steps.length);
+    expect(container.querySelectorAll("rect.step.kind-model_call").length).toBeGreaterThan(5);
+    expect(screen.getByTestId("finding-ignored_result").textContent).toContain("#32");
+    // token labels appear on model calls
+    expect(container.querySelectorAll("text.tokens").length).toBeGreaterThan(0);
+  });
+
+  it("selects a step on click and highlights it", () => {
+    const onSelect = vi.fn();
+    const { container, rerender } = render(<Timeline steps={run.steps} selected={null} onSelect={onSelect} />);
+    fireEvent.click(screen.getByTestId("step-5").querySelector("rect")!);
+    expect(onSelect).toHaveBeenCalledWith(5);
+    rerender(<Timeline steps={run.steps} selected={5} onSelect={onSelect} />);
+    expect(container.querySelectorAll("rect.step.selected")).toHaveLength(1);
+    expect(screen.getByTestId("step-5").querySelector("rect")!.classList.contains("selected")).toBe(true);
+  });
+
+  it("renders a message when there are no steps", () => {
+    render(<Timeline steps={[]} selected={null} onSelect={() => {}} />);
+    expect(screen.getByText("No steps.")).toBeInTheDocument();
+  });
+});
