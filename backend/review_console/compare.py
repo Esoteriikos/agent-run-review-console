@@ -3,8 +3,10 @@
 Steps are reduced to a signature (kind and name) and aligned with
 ``difflib.SequenceMatcher``. Equal signatures pair up; replaced stretches pair
 positionally and spill the remainder to one side; inserted and deleted
-stretches are one-sided. Paired steps are marked ``same`` when status and
-output agree and ``changed`` otherwise.
+stretches are one-sided. Paired steps are marked ``same`` when status, output
+and (for tool calls) input agree and ``changed`` otherwise. Model inputs are
+left out: they carry the whole conversation, so one early difference would mark
+every later model call as changed.
 """
 
 from __future__ import annotations
@@ -22,6 +24,10 @@ def _sig(s: Step) -> str:
 
 def _same_payload(a: Step, b: Step) -> bool:
     if a.status != b.status:
+        return False
+    if a.kind == "tool_call" and json.dumps(a.input, sort_keys=True, default=str) != json.dumps(
+        b.input, sort_keys=True, default=str
+    ):
         return False
     return json.dumps(a.output, sort_keys=True, default=str) == json.dumps(
         b.output, sort_keys=True, default=str

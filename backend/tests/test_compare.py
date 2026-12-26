@@ -41,3 +41,22 @@ def test_different_runs_still_align_common_prefix():
     assert "same" in matches or "changed" in matches  # some steps line up
     assert "only_a" in matches or "only_b" in matches  # and some do not
     assert 0 < res["similarity"] < 1
+
+
+def test_tool_calls_with_different_arguments_are_changed():
+    a = load_fixture("01-clean-jsonl.jsonl")
+    b = copy.deepcopy(a)
+    call = next(s for s in b.steps if s.kind == "tool_call")
+    call.input = {"path": "somewhere/else.py"}
+    res = align(a, b)
+    assert res["first_difference"] == call.index
+    assert res["counts"]["changed"] == 1
+
+
+def test_model_inputs_do_not_count_as_a_difference():
+    a = load_fixture("01-clean-jsonl.jsonl")
+    b = copy.deepcopy(a)
+    for s in b.steps:
+        if s.kind == "model_call":
+            s.input = {"messages": "a longer conversation"}
+    assert align(a, b)["first_difference"] is None
